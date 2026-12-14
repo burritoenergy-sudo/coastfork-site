@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fun Pages No. 1</title>
+<meta name="claude:search" content="The Fun Pages, a newspaper-style puzzle and comics page for Cottage Grove and Creswell, Oregon. Solve an easy crossword and a holiday word search right on the page, then read three jokes, five trivia questions, a riddle and a three-panel comic about a bear and a beaver. Answers sit in fold-out drawers at the bottom. Cream paper, black ink outlines and flat forest colors; also called a fun page, puzzle page or games page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* One printed world: cream newsprint, black ink outlines, flat Oregon colors. Each feature owns one color:
+     fir = crossword and masthead, sun = jokes, river = word hunt, bridge = trivia, plum = riddle. */
+  --paper: #F8F1E1;
+  --card: #FFFDF8;
+  --ink: #1C2321;
+  --muted: #5A655F;
+  --fir: #1F5C4A;
+  --bridge: #B5402D;
+  --sun: #E9AE3A;
+  --river: #2A6F97;
+  --plum: #6B4173;
+  --rule: #DCD2BC;
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+  --hand: "Patrick Hand", "Comic Sans MS", "Chalkboard SE", cursive;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--body); -webkit-text-size-adjust: 100%; }
+a { color: var(--fir); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--river); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 56px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* == masthead strip == */
+.mast { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 0 14px; font-size: 13.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.mast .pub { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; }
+.mast svg { width: 42px; height: 28px; flex: none; }
+
+/* == hero == */
+.hero { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; background: var(--fir); color: #FFF8E7; border: 2.5px solid var(--ink); border-radius: 22px; padding: 38px 40px 54px; overflow: hidden; box-shadow: 8px 8px 0 var(--ink); }
+.hero .kicker { font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; color: #F6D58A; font-weight: 700; margin: 0 0 10px; }
+.hero h1 { font-family: var(--display); font-weight: 900; font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1; font-size: clamp(54px, 11vw, 112px); line-height: .9; letter-spacing: -.02em; margin: 0; }
+.hero h1 span { color: var(--sun); }
+.hero p.lede { font-size: 19px; line-height: 1.45; max-width: 30em; margin: 18px 0 0; color: #F3EBD6; }
+.hero .stamp { width: 236px; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--ink); box-shadow: 7px 7px 0 var(--sun); background: #ddd url("p1.jpg") 46% 98% / 166% no-repeat; transform: rotate(3deg); }
+.hero .wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 26px; display: block; }
+
+.jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 6px; padding: 0; list-style: none; }
+.jump a { display: block; padding: 8px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--card); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 3px 3px 0 var(--c, var(--ink)); }
+.jump a:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--c, var(--ink)); }
+
+/* == feature cards == */
+.feature { --c: var(--fir); background: var(--card); border: 2.5px solid var(--ink); border-radius: 20px; box-shadow: 8px 8px 0 var(--c); padding: 30px 32px 32px; margin-top: 40px; scroll-margin-top: 16px; }
+.fhead { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+.tile { flex: none; width: 58px; height: 58px; border-radius: 16px; background: var(--c); border: 2.5px solid var(--ink); display: grid; place-items: center; color: #fff; transform: rotate(-4deg); }
+.tile svg { width: 32px; height: 32px; }
+.tile b { font: 900 34px/1 var(--display); }
+.fhead h2 { font-family: var(--display); font-weight: 800; font-variation-settings: "SOFT" 100; font-size: clamp(28px, 5vw, 38px); line-height: 1.05; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.fhead p { margin: 4px 0 0; color: var(--muted); font-size: 15.5px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.duo > .feature { margin-top: 40px; }
+
+.btn { font: 700 15px var(--body); padding: 9px 16px; border-radius: 999px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+.btn.go { background: var(--c); color: #fff; }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.status { font-weight: 700; color: var(--c); min-height: 1.5em; }
+
+/* == crossword == */
+.cw-layout { display: grid; grid-template-columns: minmax(0, 468px) minmax(0, 1fr); gap: 34px; align-items: start; }
+.nowclue { display: none; margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: #E8F1EC; border: 2px solid var(--fir); font-weight: 700; font-size: 15.5px; }
+.cw { display: grid; grid-template-columns: repeat(var(--n), 1fr); border: 2.5px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--ink); gap: 1.5px; max-width: 468px; }
+.cw .cell { position: relative; aspect-ratio: 1; background: #fff; }
+.cw .blk { background: #EDE5D2 repeating-linear-gradient(45deg, rgba(28,35,33,.16) 0 1.5px, transparent 1.5px 7px); }
+.cw .num { position: absolute; top: 2px; left: 4px; font: 700 11px/1 var(--body); color: var(--muted); pointer-events: none; z-index: 1; }
+.cw input { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 12% 0 0; margin: 0; background: transparent; text-align: center; text-transform: uppercase; font: 700 clamp(17px, 4.6vw, 27px)/1 var(--body); color: var(--ink); caret-color: transparent; border-radius: 0; cursor: pointer; }
+.cw input:focus { outline: none; }
+.cw input::selection { background: transparent; }
+.cw .cell.word { background: #FFF1C7; }
+.cw .cell.cur { background: #FFD45C; }
+.cw .cell.bad { background: #F8D2CB; }
+.cw .cell.bad input { color: var(--bridge); }
+.cw.solved .cell:not(.blk) { background: #DDEFE3; }
+.clues { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.clues h3 { font: 800 15px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--fir); margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2.5px solid var(--ink); }
+.clues ol { list-style: none; margin: 0; padding: 0; }
+.clues li { display: grid; grid-template-columns: 26px 1fr; gap: 4px; padding: 6px 8px; margin: 0 -8px; border-radius: 8px; cursor: pointer; font-size: 16px; line-height: 1.35; }
+.clues li b { font-variant-numeric: tabular-nums; }
+.clues li.on { background: #FFF1C7; }
+.clues li.done span { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(31,92,74,.5); }
+
+/* == jokes == */
+.jokes { list-style: none; counter-reset: j; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.jokes li { position: relative; background: #FFF6DC; border: 2px solid var(--ink); border-radius: 16px; padding: 26px 20px 20px; }
+.jokes li::before { content: counter(j); counter-increment: j; position: absolute; top: -16px; left: 16px; width: 34px; height: 34px; border-radius: 50%; background: var(--sun); border: 2px solid var(--ink); display: grid; place-items: center; font: 900 18px/1 var(--display); }
+.jokes .setup { margin: 0; font-size: 17.5px; line-height: 1.4; }
+.jokes .punch { margin: 10px 0 0; font: italic 800 21px/1.25 var(--display); font-variation-settings: "SOFT" 100; color: var(--bridge); text-wrap: balance; }
+
+/* == word hunt == */
+.ws-layout { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 34px; align-items: start; }
+.ws-box { position: relative; max-width: 520px; border: 2.5px solid var(--ink); border-radius: 14px; background: #F2F8FB; padding: 10px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ws { display: grid; grid-template-columns: repeat(var(--n), 1fr); position: relative; z-index: 1; }
+.ws button { aspect-ratio: 1; display: grid; place-items: center; border: 0; background: none; padding: 0; margin: 0; font: 700 clamp(15px, 4.1vw, 23px)/1 var(--body); color: var(--ink); cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+.ws button:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.ws button.anchor { background: var(--sun); }
+.ws-svg { position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); pointer-events: none; }
+.ws-svg line { stroke-linecap: round; }
+.wlist { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.wlist li { padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-weight: 700; font-size: 14.5px; letter-spacing: .04em; }
+.wlist li.found { background: var(--river); border-color: var(--river); color: #fff; text-decoration: line-through; }
+.hint { color: var(--muted); font-size: 15.5px; margin: 0 0 14px; }
+.count { font: 800 20px var(--display); color: var(--river); margin: 0 0 12px; }
+
+/* == trivia == */
+.trivia { list-style: none; counter-reset: t; margin: 0; padding: 0; }
+.trivia li { counter-increment: t; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 14px 0; border-top: 2px dashed var(--rule); }
+.trivia li:first-child { border-top: 0; padding-top: 0; }
+.trivia li::before { content: counter(t); font: italic 900 40px/1 var(--display); color: var(--bridge); text-align: center; }
+.trivia .cat { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--bridge); margin-bottom: 2px; }
+.trivia p { margin: 0; font-size: 18px; line-height: 1.4; }
+.peek { display: inline-block; margin-top: 18px; font-weight: 700; }
+
+/* == riddle poster == */
+.feature.riddle { position: relative; background: var(--plum); color: #FFF6E3; display: flex; flex-direction: column; overflow: hidden; box-shadow: 8px 8px 0 var(--ink); }
+.riddle .tile { background: var(--sun); color: var(--ink); }
+.riddle .fhead p { color: #E3D2E6; }
+.riddle blockquote { position: relative; z-index: 1; margin: auto 0; padding: 12px 0 20px; font: italic 700 clamp(27px, 3.7vw, 42px)/1.2 var(--display); font-variation-settings: "SOFT" 100; text-wrap: balance; }
+.riddle .peek { position: relative; z-index: 1; margin-top: 0; color: #FFE7A8; align-self: flex-start; }
+.riddle .q { position: absolute; right: 8px; bottom: -34px; font: 900 300px/1 var(--display); color: rgba(255,255,255,.09); pointer-events: none; }
+
+/* == comic == */
+.strip-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 18px; }
+.strip-title h2 { font: italic 900 clamp(30px, 6vw, 46px)/1 var(--display); font-variation-settings: "SOFT" 100, "WONK" 1; margin: 0; background: var(--sun); border: 2.5px solid var(--ink); border-radius: 12px; padding: 8px 18px 10px; transform: rotate(-1.5deg); box-shadow: 4px 4px 0 var(--ink); }
+.strip-title p { margin: 0; font: 400 24px/1 var(--hand); color: var(--ink); }
+.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.strip svg { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 6px; background: #eee; }
+.cast { margin: 16px 0 0; color: var(--muted); font-size: 15.5px; }
+
+/* == answers == */
+.answers details { border-top: 2px solid var(--ink); }
+.answers details:last-of-type { border-bottom: 2px solid var(--ink); }
+.answers summary { cursor: pointer; padding: 14px 4px; font: 800 20px var(--display); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.answers summary::-webkit-details-marker { display: none; }
+.answers summary::after { content: "Show"; font: 700 13px var(--body); letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--ink); border-radius: 999px; padding: 5px 12px; }
+.answers details[open] summary::after { content: "Hide"; background: var(--muted); }
+.answers .body { padding: 4px 4px 22px; }
+.mini { display: grid; grid-template-columns: repeat(var(--n), 1fr); width: min(100%, 320px); border: 2px solid var(--ink); background: var(--ink); gap: 1px; }
+.mini div { aspect-ratio: 1; background: #fff; display: grid; place-items: center; font: 700 clamp(12px, 3vw, 16px)/1 var(--body); }
+.mini .blk { background: #D9D0BB; }
+.solved-ws { width: min(100%, 360px); height: auto; display: block; border: 2px solid var(--ink); border-radius: 8px; background: #fff; }
+.alist { margin: 0; padding-left: 22px; }
+.alist li { margin-bottom: 10px; }
+.alist small { color: var(--muted); font-size: 14.5px; }
+
+footer { margin-top: 48px; padding-top: 20px; border-top: 2.5px solid var(--ink); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--muted); font-size: 14.5px; }
+
+@media (max-width: 860px) {
+  .cw-layout, .ws-layout, .duo { grid-template-columns: 1fr; gap: 0; }
+  .cw-layout, .ws-layout { gap: 24px; }
+  .cw, .ws-box { margin: 0 auto; width: 100%; }
+  .nowclue { display: block; }
+  .jokes { grid-template-columns: 1fr; gap: 28px; }
+  .strip { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16.5px; }
+  .wrap { padding: 0 16px 40px; }
+  .hero { grid-template-columns: 1fr; padding: 28px 24px 48px; border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); }
+  .hero .stamp { width: 128px; position: absolute; right: -14px; top: -18px; }
+  .hero .kicker { max-width: 58%; }
+  .hero p.lede { font-size: 17.5px; }
+  .feature { padding: 22px 18px 24px; border-radius: 16px; box-shadow: 6px 6px 0 var(--c); margin-top: 32px; }
+  .feature.riddle { box-shadow: 6px 6px 0 var(--ink); min-height: 300px; }
+  .duo > .feature { margin-top: 32px; }
+  .tile { width: 48px; height: 48px; border-radius: 13px; }
+  .tile svg { width: 26px; height: 26px; }
+  .tile b { font-size: 28px; }
+  .fhead { gap: 12px; margin-bottom: 18px; }
+  .clues { gap: 18px; }
+  .clues li { font-size: 15.5px; }
+  .ws-box { padding: 6px; }
+  .ws-svg { inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
+}
+@media (max-width: 420px) { .clues { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:active, .jump a:hover { transform: none; } }
+@media print {
+  body { background: #fff; }
+  .jump, .tools, .peek, .nowclue { display: none !important; }
+  .hero, .feature { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="pub"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M10 34 L60 8 L110 34 Z" fill="#B5402D"/><rect x="18" y="34" width="84" height="30" fill="#B5402D"/><path d="M34 64 L34 48 Q60 30 86 48 L86 64 Z" fill="#F8F1E1"/><rect x="22" y="38" width="6" height="8" fill="#F8F1E1"/><rect x="92" y="38" width="6" height="8" fill="#F8F1E1"/><path d="M0 70 Q15 64 30 70 T60 70 T90 70 T120 70 V80 H0 Z" fill="#1F5C4A"/></svg><span>Coast Fork Weekly</span></div>
+  <div>Weekend Edition · Thursday, December 17, 2026</div>
+</header>
+
+<section class="hero">
+  <div>
+    <p class="kicker">No. 1 · Weekend Edition</p>
+    <h1>The <span>Fun</span> Pages</h1>
+    <p class="lede">Puzzles, groaners and one over-caffeinated bear. Grab a pencil, or play right here on the page.</p>
+  </div>
+  <div class="stamp" role="img" aria-label="Marion the bear and Chip the beaver, stars of the comic strip"></div>
+  <svg class="wave" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 T450 14 T500 14 T550 14 T600 14 T650 14 T700 14 T750 14 T800 14 T850 14 T900 14 T950 14 T1000 14 T1050 14 T1100 14 T1150 14 T1200 14 V26 H0 Z" fill="#E9AE3A"/></svg>
+</section>
+
+<nav aria-label="On this page">
+  <ul class="jump">
+    <li><a href="#crossword" style="--c:var(--fir)">Crossword</a></li>
+    <li><a href="#jokes" style="--c:var(--sun)">Jokes</a></li>
+    <li><a href="#word-hunt" style="--c:var(--river)">Word Hunt</a></li>
+    <li><a href="#take-five" style="--c:var(--bridge)">Take Five</a></li>
+    <li><a href="#riddle" style="--c:var(--plum)">Riddle</a></li>
+    <li><a href="#comic" style="--c:var(--ink)">Comic</a></li>
+    <li><a href="#answer-corner" style="--c:var(--muted)">Answers</a></li>
+  </ul>
+</nav>
+
+<section class="feature" id="crossword" style="--c:var(--fir)">
+  <div class="fhead">
+    <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M12 4v24M20 4v24M4 12h24M4 20h24"/><rect x="12" y="12" width="8" height="8" fill="currentColor"/><rect x="20" y="4" width="8" height="8" fill="currentColor"/></svg></div>
+    <div><h2>The Local Crossword</h2><p>Easy · about 7 minutes · 14 clues</p></div>
+  </div>
+  <div class="cw-layout">
+    <div>
+      <p class="nowclue" id="nowclue" aria-live="polite">Tap a square to begin.</p>
+      <div class="cw" id="cw" style="--n:9" role="group" aria-label="Crossword grid"><div class="cell blk"></div><div class="cell"><span class="num">1</span><input id="cw-0-1" data-r="0" data-c="1" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 1, column 2"></div><div class="cell blk"></div><div class="cell"><span class="num">2</span><input id="cw-0-3" data-r="0" data-c="3" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 1, column 4"></div><div class="cell"><input id="cw-0-4" data-r="0" data-c="4" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 1, column 5"></div><div class="cell"><input id="cw-0-5" data-r="0" data-c="5" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 1, column 6"></div><div class="cell"><input id="cw-0-6" data-r="0" data-c="6" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 1, column 7"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell"><span class="num">3</span><input id="cw-1-0" data-r="1" data-c="0" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 2, column 1"></div><div class="cell"><input id="cw-1-1" data-r="1" data-c="1" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 2, column 2"></div><div class="cell"><input id="cw-1-2" data-r="1" data-c="2" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 2, column 3"></div><div class="cell"><input id="cw-1-3" data-r="1" data-c="3" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 2, column 4"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell"><input id="cw-2-1" data-r="2" data-c="1" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 3, column 2"></div><div class="cell blk"></div><div class="cell"><input id="cw-2-3" data-r="2" data-c="3" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 3, column 4"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell"><span class="num">4</span><input id="cw-3-1" data-r="3" data-c="1" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 4, column 2"></div><div class="cell"><span class="num">5</span><input id="cw-3-2" data-r="3" data-c="2" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 4, column 3"></div><div class="cell"><input id="cw-3-3" data-r="3" data-c="3" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 4, column 4"></div><div class="cell"><input id="cw-3-4" data-r="3" data-c="4" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 4, column 5"></div><div class="cell"><span class="num">6</span><input id="cw-3-5" data-r="3" data-c="5" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 4, column 6"></div><div class="cell"><input id="cw-3-6" data-r="3" data-c="6" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 4, column 7"></div><div class="cell blk"></div><div class="cell"><span class="num">7</span><input id="cw-3-8" data-r="3" data-c="8" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 4, column 9"></div><div class="cell"><span class="num">8</span><input id="cw-4-0" data-r="4" data-c="0" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 5, column 1"></div><div class="cell blk"></div><div class="cell"><input id="cw-4-2" data-r="4" data-c="2" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 5, column 3"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell"><input id="cw-4-5" data-r="4" data-c="5" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 5, column 6"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell"><input id="cw-4-8" data-r="4" data-c="8" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 5, column 9"></div><div class="cell"><span class="num">9</span><input id="cw-5-0" data-r="5" data-c="0" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 6, column 1"></div><div class="cell"><input id="cw-5-1" data-r="5" data-c="1" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 6, column 2"></div><div class="cell"><input id="cw-5-2" data-r="5" data-c="2" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 6, column 3"></div><div class="cell"><input id="cw-5-3" data-r="5" data-c="3" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 6, column 4"></div><div class="cell blk"></div><div class="cell"><span class="num">10</span><input id="cw-5-5" data-r="5" data-c="5" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 6, column 6"></div><div class="cell"><input id="cw-5-6" data-r="5" data-c="6" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 6, column 7"></div><div class="cell"><span class="num">11</span><input id="cw-5-7" data-r="5" data-c="7" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 6, column 8"></div><div class="cell"><input id="cw-5-8" data-r="5" data-c="8" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 6, column 9"></div><div class="cell"><input id="cw-6-0" data-r="6" data-c="0" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 7, column 1"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell"><input id="cw-6-7" data-r="6" data-c="7" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 7, column 8"></div><div class="cell blk"></div><div class="cell"><input id="cw-7-0" data-r="7" data-c="0" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 8, column 1"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell"><span class="num">12</span><input id="cw-7-5" data-r="7" data-c="5" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 8, column 6"></div><div class="cell"><input id="cw-7-6" data-r="7" data-c="6" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 8, column 7"></div><div class="cell"><input id="cw-7-7" data-r="7" data-c="7" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 8, column 8"></div><div class="cell"><input id="cw-7-8" data-r="7" data-c="8" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 8, column 9"></div><div class="cell"><span class="num">13</span><input id="cw-8-0" data-r="8" data-c="0" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 9, column 1"></div><div class="cell"><input id="cw-8-1" data-r="8" data-c="1" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 9, column 2"></div><div class="cell"><input id="cw-8-2" data-r="8" data-c="2" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 9, column 3"></div><div class="cell"><input id="cw-8-3" data-r="8" data-c="3" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 9, column 4"></div><div class="cell"><input id="cw-8-4" data-r="8" data-c="4" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 9, column 5"></div><div class="cell blk"></div><div class="cell blk"></div><div class="cell"><input id="cw-8-7" data-r="8" data-c="7" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" aria-label="Row 9, column 8"></div><div class="cell blk"></div></div>
+      <div class="tools">
+        <button class="btn go" id="cw-check" type="button">Check my answers</button>
+        <button class="btn" id="cw-clear" type="button">Start over</button>
+        <span class="status" id="cw-status" role="status"></span>
+      </div>
+    </div>
+    <div class="clues">
+      <div><h3>Across</h3><ol id="clues-A"><li data-n="2"><b>2</b><span>Johnny ___, the &quot;Man in Black&quot;</span></li><li data-n="3"><b>3</b><span>Living room couch</span></li><li data-n="4"><b>4</b><span>Mickey Mouse&#x27;s company</span></li><li data-n="9"><b>9</b><span>Bambi, for one</span></li><li data-n="10"><b>10</b><span>Present under the tree</span></li><li data-n="12"><b>12</b><span>Soccer score</span></li><li data-n="13"><b>13</b><span>Golden statue handed out at the Academy Awards</span></li></ol></div>
+      <div><h3>Down</h3><ol id="clues-D"><li data-n="1"><b>1</b><span>Mount ___, Oregon&#x27;s tallest peak</span></li><li data-n="2"><b>2</b><span>&quot;Raining ___ and dogs&quot;</span></li><li data-n="5"><b>5</b><span>Frozen water</span></li><li data-n="6"><b>6</b><span>Breakfast item you can scramble</span></li><li data-n="7"><b>7</b><span>It goes on your head</span></li><li data-n="8"><b>8</b><span>State famous for its potatoes</span></li><li data-n="11"><b>11</b><span>The Stars and Stripes, for one</span></li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="feature" id="jokes" style="--c:var(--sun)">
+  <div class="fhead">
+    <div class="tile" style="color:var(--ink)"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M10 18c1.6 3 3.6 4.4 6 4.4s4.400-1.4 6-4.4"/><path d="M11.500 12.500v.6M20.500 12.500v.6"/></svg></div>
+    <div><h2>Three Reasons to Smile</h2><p>Share one at dinner. Blame us.</p></div>
+  </div>
+  <ol class="jokes"><li><p class="setup">What do you call a bear caught in the Oregon rain?</p><p class="punch">A drizzly bear.</p></li><li><p class="setup">My dog used to chase people on a bike.</p><p class="punch">It got so bad we finally had to take his bike away.</p></li><li><p class="setup">I entered ten puns in the county fair&#x27;s pun contest, figuring at least one would win.</p><p class="punch">No pun in ten did.</p></li></ol>
+</section>
+
+<section class="feature" id="word-hunt" style="--c:var(--river)">
+  <div class="fhead">
+    <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="14" r="8.500"/><path d="M20.500 20.500 28 28"/></svg></div>
+    <div><h2>The Word Hunt</h2><p>This edition: Deck the Halls · 15 words</p></div>
+  </div>
+  <div class="ws-layout">
+    <div class="ws-box" id="ws-box">
+      <svg class="ws-svg" id="ws-svg" viewBox="0 0 12 12" aria-hidden="true"></svg>
+      <div class="ws" id="ws" style="--n:12" role="group" aria-label="Word search grid"><button type="button" data-r="0" data-c="0" tabindex="0">C</button><button type="button" data-r="0" data-c="1" tabindex="-1">G</button><button type="button" data-r="0" data-c="2" tabindex="-1">E</button><button type="button" data-r="0" data-c="3" tabindex="-1">S</button><button type="button" data-r="0" data-c="4" tabindex="-1">S</button><button type="button" data-r="0" data-c="5" tabindex="-1">R</button><button type="button" data-r="0" data-c="6" tabindex="-1">S</button><button type="button" data-r="0" data-c="7" tabindex="-1">A</button><button type="button" data-r="0" data-c="8" tabindex="-1">E</button><button type="button" data-r="0" data-c="9" tabindex="-1">N</button><button type="button" data-r="0" data-c="10" tabindex="-1">R</button><button type="button" data-r="0" data-c="11" tabindex="-1">L</button><button type="button" data-r="1" data-c="0" tabindex="-1">H</button><button type="button" data-r="1" data-c="1" tabindex="-1">E</button><button type="button" data-r="1" data-c="2" tabindex="-1">I</button><button type="button" data-r="1" data-c="3" tabindex="-1">Y</button><button type="button" data-r="1" data-c="4" tabindex="-1">T</button><button type="button" data-r="1" data-c="5" tabindex="-1">L</button><button type="button" data-r="1" data-c="6" tabindex="-1">C</button><button type="button" data-r="1" data-c="7" tabindex="-1">N</button><button type="button" data-r="1" data-c="8" tabindex="-1">M</button><button type="button" data-r="1" data-c="9" tabindex="-1">E</button><button type="button" data-r="1" data-c="10" tabindex="-1">C</button><button type="button" data-r="1" data-c="11" tabindex="-1">M</button><button type="button" data-r="2" data-c="0" tabindex="-1">I</button><button type="button" data-r="2" data-c="1" tabindex="-1">E</button><button type="button" data-r="2" data-c="2" tabindex="-1">L</button><button type="button" data-r="2" data-c="3" tabindex="-1">N</button><button type="button" data-r="2" data-c="4" tabindex="-1">E</button><button type="button" data-r="2" data-c="5" tabindex="-1">O</button><button type="button" data-r="2" data-c="6" tabindex="-1">A</button><button type="button" data-r="2" data-c="7" tabindex="-1">M</button><button type="button" data-r="2" data-c="8" tabindex="-1">E</button><button type="button" data-r="2" data-c="9" tabindex="-1">E</button><button type="button" data-r="2" data-c="10" tabindex="-1">A</button><button type="button" data-r="2" data-c="11" tabindex="-1">I</button><button type="button" data-r="3" data-c="0" tabindex="-1">M</button><button type="button" data-r="3" data-c="1" tabindex="-1">C</button><button type="button" data-r="3" data-c="2" tabindex="-1">G</button><button type="button" data-r="3" data-c="3" tabindex="-1">I</button><button type="button" data-r="3" data-c="4" tabindex="-1">G</button><button type="button" data-r="3" data-c="5" tabindex="-1">C</button><button type="button" data-r="3" data-c="6" tabindex="-1">C</button><button type="button" data-r="3" data-c="7" tabindex="-1">D</button><button type="button" data-r="3" data-c="8" tabindex="-1">S</button><button type="button" data-r="3" data-c="9" tabindex="-1">Y</button><button type="button" data-r="3" data-c="10" tabindex="-1">R</button><button type="button" data-r="3" data-c="11" tabindex="-1">S</button><button type="button" data-r="4" data-c="0" tabindex="-1">N</button><button type="button" data-r="4" data-c="1" tabindex="-1">H</button><button type="button" data-r="4" data-c="2" tabindex="-1">G</button><button type="button" data-r="4" data-c="3" tabindex="-1">G</button><button type="button" data-r="4" data-c="4" tabindex="-1">Y</button><button type="button" data-r="4" data-c="5" tabindex="-1">E</button><button type="button" data-r="4" data-c="6" tabindex="-1">N</button><button type="button" data-r="4" data-c="7" tabindex="-1">K</button><button type="button" data-r="4" data-c="8" tabindex="-1">L</button><button type="button" data-r="4" data-c="9" tabindex="-1">H</button><button type="button" data-r="4" data-c="10" tabindex="-1">O</button><button type="button" data-r="4" data-c="11" tabindex="-1">T</button><button type="button" data-r="5" data-c="0" tabindex="-1">E</button><button type="button" data-r="5" data-c="1" tabindex="-1">H</button><button type="button" data-r="5" data-c="2" tabindex="-1">T</button><button type="button" data-r="5" data-c="3" tabindex="-1">D</button><button type="button" data-r="5" data-c="4" tabindex="-1">N</button><button type="button" data-r="5" data-c="5" tabindex="-1">I</button><button type="button" data-r="5" data-c="6" tabindex="-1">R</button><button type="button" data-r="5" data-c="7" tabindex="-1">L</button><button type="button" data-r="5" data-c="8" tabindex="-1">I</button><button type="button" data-r="5" data-c="9" tabindex="-1">R</button><button type="button" data-r="5" data-c="10" tabindex="-1">L</button><button type="button" data-r="5" data-c="11" tabindex="-1">L</button><button type="button" data-r="6" data-c="0" tabindex="-1">Y</button><button type="button" data-r="6" data-c="1" tabindex="-1">N</button><button type="button" data-r="6" data-c="2" tabindex="-1">N</button><button type="button" data-r="6" data-c="3" tabindex="-1">A</button><button type="button" data-r="6" data-c="4" tabindex="-1">E</button><button type="button" data-r="6" data-c="5" tabindex="-1">O</button><button type="button" data-r="6" data-c="6" tabindex="-1">O</button><button type="button" data-r="6" data-c="7" tabindex="-1">B</button><button type="button" data-r="6" data-c="8" tabindex="-1">S</button><button type="button" data-r="6" data-c="9" tabindex="-1">N</button><button type="button" data-r="6" data-c="10" tabindex="-1">S</button><button type="button" data-r="6" data-c="11" tabindex="-1">E</button><button type="button" data-r="7" data-c="0" tabindex="-1">N</button><button type="button" data-r="7" data-c="1" tabindex="-1">A</button><button type="button" data-r="7" data-c="2" tabindex="-1">S</button><button type="button" data-r="7" data-c="3" tabindex="-1">R</button><button type="button" data-r="7" data-c="4" tabindex="-1">E</button><button type="button" data-r="7" data-c="5" tabindex="-1">H</button><button type="button" data-r="7" data-c="6" tabindex="-1">G</button><button type="button" data-r="7" data-c="7" tabindex="-1">I</button><button type="button" data-r="7" data-c="8" tabindex="-1">R</button><button type="button" data-r="7" data-c="9" tabindex="-1">W</button><button type="button" data-r="7" data-c="10" tabindex="-1">G</button><button type="button" data-r="7" data-c="11" tabindex="-1">T</button><button type="button" data-r="8" data-c="0" tabindex="-1">C</button><button type="button" data-r="8" data-c="1" tabindex="-1">N</button><button type="button" data-r="8" data-c="2" tabindex="-1">U</button><button type="button" data-r="8" data-c="3" tabindex="-1">T</button><button type="button" data-r="8" data-c="4" tabindex="-1">C</button><button type="button" data-r="8" data-c="5" tabindex="-1">R</button><button type="button" data-r="8" data-c="6" tabindex="-1">A</button><button type="button" data-r="8" data-c="7" tabindex="-1">C</button><button type="button" data-r="8" data-c="8" tabindex="-1">K</button><button type="button" data-r="8" data-c="9" tabindex="-1">E</button><button type="button" data-r="8" data-c="10" tabindex="-1">R</button><button type="button" data-r="8" data-c="11" tabindex="-1">O</button><button type="button" data-r="9" data-c="0" tabindex="-1">T</button><button type="button" data-r="9" data-c="1" tabindex="-1">I</button><button type="button" data-r="9" data-c="2" tabindex="-1">N</button><button type="button" data-r="9" data-c="3" tabindex="-1">S</button><button type="button" data-r="9" data-c="4" tabindex="-1">E</button><button type="button" data-r="9" data-c="5" tabindex="-1">L</button><button type="button" data-r="9" data-c="6" tabindex="-1">W</button><button type="button" data-r="9" data-c="7" tabindex="-1">O</button><button type="button" data-r="9" data-c="8" tabindex="-1">I</button><button type="button" data-r="9" data-c="9" tabindex="-1">E</button><button type="button" data-r="9" data-c="10" tabindex="-1">A</button><button type="button" data-r="9" data-c="11" tabindex="-1">E</button><button type="button" data-r="10" data-c="0" tabindex="-1">S</button><button type="button" data-r="10" data-c="1" tabindex="-1">N</button><button type="button" data-r="10" data-c="2" tabindex="-1">O</button><button type="button" data-r="10" data-c="3" tabindex="-1">W</button><button type="button" data-r="10" data-c="4" tabindex="-1">M</button><button type="button" data-r="10" data-c="5" tabindex="-1">A</button><button type="button" data-r="10" data-c="6" tabindex="-1">N</button><button type="button" data-r="10" data-c="7" tabindex="-1">E</button><button type="button" data-r="10" data-c="8" tabindex="-1">H</button><button type="button" data-r="10" data-c="9" tabindex="-1">E</button><button type="button" data-r="10" data-c="10" tabindex="-1">S</button><button type="button" data-r="10" data-c="11" tabindex="-1">D</button><button type="button" data-r="11" data-c="0" tabindex="-1">A</button><button type="button" data-r="11" data-c="1" tabindex="-1">T</button><button type="button" data-r="11" data-c="2" tabindex="-1">N</button><button type="button" data-r="11" data-c="3" tabindex="-1">E</button><button type="button" data-r="11" data-c="4" tabindex="-1">M</button><button type="button" data-r="11" data-c="5" tabindex="-1">A</button><button type="button" data-r="11" data-c="6" tabindex="-1">N</button><button type="button" data-r="11" data-c="7" tabindex="-1">R</button><button type="button" data-r="11" data-c="8" tabindex="-1">O</button><button type="button" data-r="11" data-c="9" tabindex="-1">I</button><button type="button" data-r="11" data-c="10" tabindex="-1">L</button><button type="button" data-r="11" data-c="11" tabindex="-1">I</button></div>
+    </div>
+    <div>
+      <p class="count" id="ws-count" role="status">Found 0 of 15</p>
+      <p class="hint">Drag across a word, or tap its first letter and then its last. Words run across, down and diagonally. A few are backward.</p>
+      <ul class="wlist" id="wlist"><li>CANDY CANE</li><li>CAROLS</li><li>CHIMNEY</li><li>EGGNOG</li><li>GINGERBREAD</li><li>HOLLY</li><li>MISTLETOE</li><li>NUTCRACKER</li><li>ORNAMENT</li><li>REINDEER</li><li>SLEIGH</li><li>SNOWMAN</li><li>STOCKING</li><li>TINSEL</li><li>WREATH</li></ul>
+      <div class="tools"><button class="btn" id="ws-clear" type="button">Start over</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="duo">
+  <section class="feature" id="take-five" style="--c:var(--bridge)">
+    <div class="fhead">
+      <div class="tile"><b aria-hidden="true">5</b></div>
+      <div><h2>Take Five</h2><p>Five questions. No phones. Arguing is allowed.</p></div>
+    </div>
+    <ol class="trivia"><li><div><span class="cat">Movies</span><p>In the Christmas classic &quot;Home Alone,&quot; which city is Kevin&#x27;s family flying to when they leave him behind?</p></div></li><li><div><span class="cat">Sports</span><p>How many players does each basketball team have on the court at one time?</p></div></li><li><div><span class="cat">Animals</span><p>What is the only mammal that can truly fly?</p></div></li><li><div><span class="cat">Local wild card</span><p>Which Buster Keaton silent film was shot around Cottage Grove in the summer of 1926?</p></div></li><li><div><span class="cat">Geography</span><p>Only one U.S. state has a name that is a single syllable. Which one?</p></div></li></ol>
+    <a class="peek" href="#answer-corner" data-open="a-trivia">Check your answers</a>
+  </section>
+
+  <section class="feature riddle" id="riddle" style="--c:var(--plum)">
+    <div class="fhead">
+      <div class="tile"><b aria-hidden="true">?</b></div>
+      <div><h2>Riddle Me This</h2><p>One riddle. Take your time.</p></div>
+    </div>
+    <blockquote>The more of them you take, the more you leave behind. What are they?</blockquote>
+    <a class="peek" href="#answer-corner" data-open="a-riddle">Give up? See the answer</a>
+    <div class="q" aria-hidden="true">?</div>
+  </section>
+</div>
+
+<section class="feature" id="comic" style="--c:var(--ink)">
+  <div class="strip-title">
+    <h2>Meanwhile, in Oregon…</h2>
+    <p>with Marion &amp; Chip</p>
+  </div>
+  <div class="strip" id="strip"><svg viewBox="0 0 1024 1024" role="img" aria-label="Panel 1. A drizzly December morning. Chip the beaver, in a yellow rain hat, looks up at Marion the bear, who stands sleepily at the mouth of his cave. Chip says: Marion? it&#x27;s december. shouldn&#x27;t you be hibernating?"><image href="p1.jpg" width="1024" height="1024"/><g stroke="#1C2321" stroke-width="15" stroke-linejoin="round" fill="#fff"><rect x="40.0" y="26.0" width="624.0" height="252.0" rx="104" ry="104"/><path d="M309 240 Q311 386 298 530 Q336 390 369 249 Z"/></g><g fill="#fff"><rect x="40.0" y="26.0" width="624.0" height="252.0" rx="104" ry="104"/><path d="M309 240 Q311 386 298 530 Q336 390 369 249 Z"/></g><g font-family="Patrick Hand, Comic Sans MS, cursive" font-size="58" letter-spacing=".6" fill="#1C2321"><text x="352" y="109" text-anchor="middle">MARION? IT&#x27;S DECEMBER.</text><text x="352" y="172" text-anchor="middle">SHOULDN&#x27;T YOU BE</text><text x="352" y="235" text-anchor="middle">HIBERNATING?</text></g></svg><svg viewBox="0 0 1024 1024" role="img" aria-label="Panel 2. Marion points a paw at a tiny drive-thru coffee hut with a striped awning and string lights, tucked in the firs beside his cave. Chip stares at it. Marion says: I was. then somebody opened a drive-thru coffee stand next door."><image href="p2.jpg" width="1024" height="1024"/><g stroke="#1C2321" stroke-width="15" stroke-linejoin="round" fill="#fff"><rect x="53.0" y="26.0" width="690.0" height="252.0" rx="104" ry="104"/><path d="M335 236 Q322 332 296 424 Q346 341 391 257 Z"/></g><g fill="#fff"><rect x="53.0" y="26.0" width="690.0" height="252.0" rx="104" ry="104"/><path d="M335 236 Q322 332 296 424 Q346 341 391 257 Z"/></g><g font-family="Patrick Hand, Comic Sans MS, cursive" font-size="58" letter-spacing=".6" fill="#1C2321"><text x="398" y="109" text-anchor="middle">I WAS. THEN SOMEBODY</text><text x="398" y="172" text-anchor="middle">OPENED A DRIVE-THRU</text><text x="398" y="235" text-anchor="middle">COFFEE STAND NEXT DOOR.</text></g></svg><svg viewBox="0 0 1024 1024" role="img" aria-label="Panel 3. Marion, eyes enormous and jittery, hugs a giant to-go coffee cup. Behind him the cave is spotless: stacked firewood, jars in rows, a made bed. Chip looks unimpressed. Marion says: I&#x27;ve reorganized the cave. twice."><image href="p3.jpg" width="1024" height="1024"/><g stroke="#1C2321" stroke-width="15" stroke-linejoin="round" fill="#fff"><rect x="62.0" y="30.0" width="548.0" height="196.0" rx="98.0" ry="98.0"/><path d="M386 222 Q494 302 592 392 Q513 284 429 181 Z"/></g><g fill="#fff"><rect x="62.0" y="30.0" width="548.0" height="196.0" rx="98.0" ry="98.0"/><path d="M386 222 Q494 302 592 392 Q513 284 429 181 Z"/></g><g font-family="Patrick Hand, Comic Sans MS, cursive" font-size="58" letter-spacing=".6" fill="#1C2321"><text x="336" y="116" text-anchor="middle">I&#x27;VE REORGANIZED</text><text x="336" y="179" text-anchor="middle">THE CAVE. TWICE.</text></g></svg></div>
+  <p class="sr">Panel 1: A drizzly December morning. Chip the beaver, in a yellow rain hat, looks up at Marion the bear, who stands sleepily at the mouth of his cave. Chip: &quot;Marion? it&#x27;s december. shouldn&#x27;t you be hibernating?&quot; Panel 2: Marion points a paw at a tiny drive-thru coffee hut with a striped awning and string lights, tucked in the firs beside his cave. Chip stares at it. Marion: &quot;I was. then somebody opened a drive-thru coffee stand next door.&quot; Panel 3: Marion, eyes enormous and jittery, hugs a giant to-go coffee cup. Behind him the cave is spotless: stacked firewood, jars in rows, a made bed. Chip looks unimpressed. Marion: &quot;I&#x27;ve reorganized the cave. twice.&quot;</p>
+  <p class="cast">Marion is a black bear who would rather be asleep. Chip is a beaver who has never once been asleep. They live just up the Row River from you.</p>
+</section>
+
+<section class="feature answers" id="answer-corner" style="--c:var(--muted)">
+  <div class="fhead">
+    <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17l7 7L26 9"/></svg></div>
+    <div><h2>The Answer Corner</h2><p>No judgment. We peeked too.</p></div>
+  </div>
+  <details id="a-crossword"><summary>Crossword solution</summary><div class="body"><div class="mini" style="--n:9"><div class="blk"></div><div>H</div><div class="blk"></div><div>C</div><div>A</div><div>S</div><div>H</div><div class="blk"></div><div class="blk"></div><div>S</div><div>O</div><div>F</div><div>A</div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div>O</div><div class="blk"></div><div>T</div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div>D</div><div>I</div><div>S</div><div>N</div><div>E</div><div>Y</div><div class="blk"></div><div>H</div><div>I</div><div class="blk"></div><div>C</div><div class="blk"></div><div class="blk"></div><div>G</div><div class="blk"></div><div class="blk"></div><div>A</div><div>D</div><div>E</div><div>E</div><div>R</div><div class="blk"></div><div>G</div><div>I</div><div>F</div><div>T</div><div>A</div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div>L</div><div class="blk"></div><div>H</div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div>G</div><div>O</div><div>A</div><div>L</div><div>O</div><div>S</div><div>C</div><div>A</div><div>R</div><div class="blk"></div><div class="blk"></div><div>G</div><div class="blk"></div></div></div></details>
+  <details id="a-wordhunt"><summary>Word Hunt solution</summary><div class="body"><svg class="solved-ws" viewBox="0 0 12 12" role="img" aria-label="Word search solution"><line x1="0.5" y1="8.5" x2="8.5" y2="0.5" stroke="#E9AE3A" stroke-width=".72" stroke-linecap="round" opacity=".5"/><line x1="10.5" y1="1.5" x2="10.5" y2="6.5" stroke="#B5402D" stroke-width=".72" stroke-linecap="round" opacity=".5"/><line x1="0.5" y1="0.5" x2="0.5" y2="6.5" stroke="#2A6F97" stroke-width=".72" stroke-linecap="round" opacity=".5"/><line x1="1.5" y1="2.5" x2="6.5" y2="7.5" stroke="#1F5C4A" stroke-width=".72" stroke-linecap="round" opacity=".5"/><line x1="1.5" y1="0.5" x2="11.5" y2="10.5" stroke="#6B4173" stroke-width=".72" stroke-linecap="round" opacity=".5"/><line x1="5.5" y1="7.5" x2="9.5" y2="3.5" stroke="#E9AE3A" stroke-width=".72" stroke-linecap="round" opacity=".5"/><line x1="11.5" y1="1.5" x2="11.5" y2="9.5" stroke="#B5402D" stroke-width=".72" stroke-linecap="round" opacity=".5"/><line x1="1.5" y1="8.5" x2="10.5" y2="8.5" stroke="#2A6F97" stroke-width=".72" stroke-linecap="round" opacity=".5"/><line x1="8.5" y1="11.5" x2="1.5" y2="11.5" stroke="#1F5C4A" stroke-width=".72" stroke-linecap="round" opacity=".5"/><line x1="3.5" y1="7.5" x2="10.5" y2="0.5" stroke="#6B4173" stroke-width=".72" stroke-linecap="round" opacity=".5"/><line x1="6.5" y1="0.5" x2="1.5" y2="5.5" stroke="#E9AE3A" stroke-width=".72" stroke-linecap="round" opacity=".5"/><line x1="0.5" y1="10.5" x2="6.5" y2="10.5" stroke="#B5402D" stroke-width=".72" stroke-linecap="round" opacity=".5"/><line x1="3.5" y1="0.5" x2="10.5" y2="7.5" stroke="#2A6F97" stroke-width=".72" stroke-linecap="round" opacity=".5"/><line x1="0.5" y1="9.5" x2="5.5" y2="9.5" stroke="#1F5C4A" stroke-width=".72" stroke-linecap="round" opacity=".5"/><line x1="6.5" y1="9.5" x2="1.5" y2="4.5" stroke="#6B4173" stroke-width=".72" stroke-linecap="round" opacity=".5"/><text x="0.5" y="0.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">C</text><text x="1.5" y="0.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">G</text><text x="2.5" y="0.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="3.5" y="0.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">S</text><text x="4.5" y="0.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">S</text><text x="5.5" y="0.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">R</text><text x="6.5" y="0.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">S</text><text x="7.5" y="0.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">A</text><text x="8.5" y="0.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="9.5" y="0.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="10.5" y="0.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">R</text><text x="11.5" y="0.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">L</text><text x="0.5" y="1.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">H</text><text x="1.5" y="1.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="2.5" y="1.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">I</text><text x="3.5" y="1.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">Y</text><text x="4.5" y="1.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">T</text><text x="5.5" y="1.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">L</text><text x="6.5" y="1.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">C</text><text x="7.5" y="1.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="8.5" y="1.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">M</text><text x="9.5" y="1.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="10.5" y="1.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">C</text><text x="11.5" y="1.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">M</text><text x="0.5" y="2.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">I</text><text x="1.5" y="2.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="2.5" y="2.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">L</text><text x="3.5" y="2.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="4.5" y="2.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="5.5" y="2.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">O</text><text x="6.5" y="2.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">A</text><text x="7.5" y="2.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">M</text><text x="8.5" y="2.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="9.5" y="2.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="10.5" y="2.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">A</text><text x="11.5" y="2.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">I</text><text x="0.5" y="3.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">M</text><text x="1.5" y="3.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">C</text><text x="2.5" y="3.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">G</text><text x="3.5" y="3.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">I</text><text x="4.5" y="3.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">G</text><text x="5.5" y="3.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">C</text><text x="6.5" y="3.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">C</text><text x="7.5" y="3.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">D</text><text x="8.5" y="3.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">S</text><text x="9.5" y="3.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">Y</text><text x="10.5" y="3.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">R</text><text x="11.5" y="3.7199999999999998" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">S</text><text x="0.5" y="4.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="1.5" y="4.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">H</text><text x="2.5" y="4.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">G</text><text x="3.5" y="4.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">G</text><text x="4.5" y="4.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">Y</text><text x="5.5" y="4.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="6.5" y="4.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="7.5" y="4.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">K</text><text x="8.5" y="4.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">L</text><text x="9.5" y="4.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">H</text><text x="10.5" y="4.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">O</text><text x="11.5" y="4.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">T</text><text x="0.5" y="5.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="1.5" y="5.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">H</text><text x="2.5" y="5.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">T</text><text x="3.5" y="5.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">D</text><text x="4.5" y="5.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="5.5" y="5.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">I</text><text x="6.5" y="5.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">R</text><text x="7.5" y="5.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">L</text><text x="8.5" y="5.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">I</text><text x="9.5" y="5.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">R</text><text x="10.5" y="5.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">L</text><text x="11.5" y="5.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">L</text><text x="0.5" y="6.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">Y</text><text x="1.5" y="6.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="2.5" y="6.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="3.5" y="6.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">A</text><text x="4.5" y="6.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="5.5" y="6.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">O</text><text x="6.5" y="6.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">O</text><text x="7.5" y="6.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">B</text><text x="8.5" y="6.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">S</text><text x="9.5" y="6.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="10.5" y="6.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">S</text><text x="11.5" y="6.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="0.5" y="7.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="1.5" y="7.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">A</text><text x="2.5" y="7.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">S</text><text x="3.5" y="7.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">R</text><text x="4.5" y="7.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="5.5" y="7.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">H</text><text x="6.5" y="7.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">G</text><text x="7.5" y="7.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">I</text><text x="8.5" y="7.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">R</text><text x="9.5" y="7.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">W</text><text x="10.5" y="7.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">G</text><text x="11.5" y="7.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">T</text><text x="0.5" y="8.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">C</text><text x="1.5" y="8.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="2.5" y="8.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">U</text><text x="3.5" y="8.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">T</text><text x="4.5" y="8.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">C</text><text x="5.5" y="8.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">R</text><text x="6.5" y="8.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">A</text><text x="7.5" y="8.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">C</text><text x="8.5" y="8.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">K</text><text x="9.5" y="8.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="10.5" y="8.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">R</text><text x="11.5" y="8.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">O</text><text x="0.5" y="9.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">T</text><text x="1.5" y="9.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">I</text><text x="2.5" y="9.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="3.5" y="9.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">S</text><text x="4.5" y="9.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="5.5" y="9.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">L</text><text x="6.5" y="9.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">W</text><text x="7.5" y="9.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">O</text><text x="8.5" y="9.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">I</text><text x="9.5" y="9.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="10.5" y="9.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">A</text><text x="11.5" y="9.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="0.5" y="10.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">S</text><text x="1.5" y="10.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="2.5" y="10.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">O</text><text x="3.5" y="10.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">W</text><text x="4.5" y="10.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">M</text><text x="5.5" y="10.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">A</text><text x="6.5" y="10.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="7.5" y="10.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="8.5" y="10.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">H</text><text x="9.5" y="10.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="10.5" y="10.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">S</text><text x="11.5" y="10.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">D</text><text x="0.5" y="11.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">A</text><text x="1.5" y="11.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">T</text><text x="2.5" y="11.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="3.5" y="11.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">E</text><text x="4.5" y="11.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">M</text><text x="5.5" y="11.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">A</text><text x="6.5" y="11.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">N</text><text x="7.5" y="11.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">R</text><text x="8.5" y="11.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">O</text><text x="9.5" y="11.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">I</text><text x="10.5" y="11.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">L</text><text x="11.5" y="11.72" text-anchor="middle" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="700" font-size=".58" fill="#1C2321">I</text></svg></div></details>
+  <details id="a-trivia"><summary>Take Five answers</summary><div class="body"><ol class="alist"><li><strong>Paris.</strong> The McCallisters planned to spend Christmas there. <small>Source: <a href="https://en.wikipedia.org/wiki/Home_Alone">Wikipedia</a></small></li><li><strong>Five.</strong> So ten players are on the floor in all. <small>Source: <a href="https://official.nba.com/rule-no-3-players-substitutes-and-coaches">NBA rule book</a></small></li><li><strong>The bat.</strong> Flying squirrels only glide. <small>Source: <a href="https://www.nps.gov/subjects/bats/how-bats-fly.htm">National Park Service</a></small></li><li><strong>The General.</strong> Filming ran from June 8 to September 20, 1926, one hundred years ago this year. <small>Source: <a href="https://oregonencyclopedia.org/articles/the_general_film">Oregon Encyclopedia</a></small></li><li><strong>Maine.</strong> Every other state name has at least two syllables. <small>Source: <a href="https://www.maine.gov/sos/maineatlas/explore-the-atlas/maine-only-state-one-syllable-name">Maine Secretary of State</a></small></li></ol></div></details>
+  <details id="a-riddle"><summary>Riddle answer</summary><div class="body"><p style="margin:0"><strong>Footsteps.</strong></p></div></details>
+</section>
+
+<footer>
+  <span>The Fun Pages No. 1 · Coast Fork Weekly · Cottage Grove and Creswell, Oregon</span>
+  <span>© 2026 Coast Fork Media. Every puzzle is checked by program before it runs.</span>
+</footer>
+</div>
+
+<script>
+const DATA = {"edition":"001","crossword":{"size":9,"grid":[["","H","","C","A","S","H","",""],["S","O","F","A","","","","",""],["","O","","T","","","","",""],["","D","I","S","N","E","Y","","H"],["I","","C","","","G","","","A"],["D","E","E","R","","G","I","F","T"],["A","","","","","","","L",""],["H","","","","","G","O","A","L"],["O","S","C","A","R","","","G",""]],"across":[{"n":2,"answer":"CASH","clue":"Johnny ___, the \"Man in Black\"","row":0,"col":3},{"n":3,"answer":"SOFA","clue":"Living room couch","row":1,"col":0},{"n":4,"answer":"DISNEY","clue":"Mickey Mouse's company","row":3,"col":1},{"n":9,"answer":"DEER","clue":"Bambi, for one","row":5,"col":0},{"n":10,"answer":"GIFT","clue":"Present under the tree","row":5,"col":5},{"n":12,"answer":"GOAL","clue":"Soccer score","row":7,"col":5},{"n":13,"answer":"OSCAR","clue":"Golden statue handed out at the Academy Awards","row":8,"col":0}],"down":[{"n":1,"answer":"HOOD","clue":"Mount ___, Oregon's tallest peak","row":0,"col":1},{"n":2,"answer":"CATS","clue":"\"Raining ___ and dogs\"","row":0,"col":3},{"n":5,"answer":"ICE","clue":"Frozen water","row":3,"col":2},{"n":6,"answer":"EGG","clue":"Breakfast item you can scramble","row":3,"col":5},{"n":7,"answer":"HAT","clue":"It goes on your head","row":3,"col":8},{"n":8,"answer":"IDAHO","clue":"State famous for its potatoes","row":4,"col":0},{"n":11,"answer":"FLAG","clue":"The Stars and Stripes, for one","row":5,"col":7}]},"wordsearch":{"size":12,"words":[{"word":"CANDYCANE","cells":[[8,0],[7,1],[6,2],[5,3],[4,4],[3,5],[2,6],[1,7],[0,8]]},{"word":"CAROLS","cells":[[1,10],[2,10],[3,10],[4,10],[5,10],[6,10]]},{"word":"CHIMNEY","cells":[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0]]},{"word":"EGGNOG","cells":[[2,1],[3,2],[4,3],[5,4],[6,5],[7,6]]},{"word":"GINGERBREAD","cells":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11]]},{"word":"HOLLY","cells":[[7,5],[6,6],[5,7],[4,8],[3,9]]},{"word":"MISTLETOE","cells":[[1,11],[2,11],[3,11],[4,11],[5,11],[6,11],[7,11],[8,11],[9,11]]},{"word":"NUTCRACKER","cells":[[8,1],[8,2],[8,3],[8,4],[8,5],[8,6],[8,7],[8,8],[8,9],[8,10]]},{"word":"ORNAMENT","cells":[[11,8],[11,7],[11,6],[11,5],[11,4],[11,3],[11,2],[11,1]]},{"word":"REINDEER","cells":[[7,3],[6,4],[5,5],[4,6],[3,7],[2,8],[1,9],[0,10]]},{"word":"SLEIGH","cells":[[0,6],[1,5],[2,4],[3,3],[4,2],[5,1]]},{"word":"SNOWMAN","cells":[[10,0],[10,1],[10,2],[10,3],[10,4],[10,5],[10,6]]},{"word":"STOCKING","cells":[[0,3],[1,4],[2,5],[3,6],[4,7],[5,8],[6,9],[7,10]]},{"word":"TINSEL","cells":[[9,0],[9,1],[9,2],[9,3],[9,4],[9,5]]},{"word":"WREATH","cells":[[9,6],[8,5],[7,4],[6,3],[5,2],[4,1]]}]}};
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ---------- crossword ---------- */
+(function () {
+  const cw = DATA.crossword, N = cw.size, KEY = "funpages-" + DATA.edition + "-crossword";
+  const box = document.getElementById("cw"), status = document.getElementById("cw-status"), now = document.getElementById("nowclue");
+  const inputs = {}, entries = [], at = {};
+  for (const el of box.querySelectorAll("input")) inputs[el.dataset.r + "," + el.dataset.c] = el;
+  for (const dir of ["A", "D"]) for (const e of (dir === "A" ? cw.across : cw.down)) {
+    const cells = [];
+    for (let i = 0; i < e.answer.length; i++) cells.push(dir === "A" ? [e.row, e.col + i] : [e.row + i, e.col]);
+    const entry = { dir, n: e.n, clue: e.clue, answer: e.answer, cells, li: document.querySelector('#clues-' + dir + ' li[data-n="' + e.n + '"]') };
+    entries.push(entry);
+    for (const [r, c] of cells) (at[r + "," + c] = at[r + "," + c] || {})[dir] = entry;
+  }
+  let cur = null, dir = "A", prev = "";
+  const key = (r, c) => r + "," + c;
+  function entryAt(r, c) { const m = at[key(r, c)]; return m ? (m[dir] || m.A || m.D) : null; }
+  function paint() {
+    box.querySelectorAll(".word,.cur").forEach(x => x.classList.remove("word", "cur"));
+    document.querySelectorAll(".clues li.on").forEach(x => x.classList.remove("on"));
+    if (!cur) return;
+    const e = entryAt(cur[0], cur[1]); if (!e) return;
+    for (const [r, c] of e.cells) inputs[key(r, c)].parentNode.classList.add("word");
+    inputs[key(cur[0], cur[1])].parentNode.classList.add("cur");
+    e.li.classList.add("on");
+    now.textContent = e.n + " " + (e.dir === "A" ? "Across" : "Down") + ": " + e.clue;
+  }
+  function go(r, c, d) {
+    const m = at[key(r, c)]; if (!m) return;
+    if (d) dir = d;
+    if (!m[dir]) dir = dir === "A" ? "D" : "A";
+    cur = [r, c];
+    const el = inputs[key(r, c)];
+    if (document.activeElement !== el) el.focus({ preventScroll: true });
+    paint();
+  }
+  function step(delta) {
+    const e = entryAt(cur[0], cur[1]); if (!e) return;
+    const i = e.cells.findIndex(x => x[0] === cur[0] && x[1] === cur[1]) + delta;
+    if (i >= 0 && i < e.cells.length) go(e.cells[i][0], e.cells[i][1]);
+  }
+  function save() {
+    const v = {}; for (const k in inputs) if (inputs[k].value) v[k] = inputs[k].value;
+    store.set(KEY, v);
+    for (const e of entries) e.li.classList.toggle("done", e.cells.every(([r, c]) => inputs[key(r, c)].value));
+  }
+  function clearMarks() { box.querySelectorAll(".bad").forEach(x => x.classList.remove("bad")); box.classList.remove("solved"); status.textContent = ""; }
+  for (const k in inputs) {
+    const el = inputs[k], r = +el.dataset.r, c = +el.dataset.c;
+    el.addEventListener("pointerdown", () => {
+      if (cur && cur[0] === r && cur[1] === c && document.activeElement === el) {
+        const m = at[k]; if (m.A && m.D) { dir = dir === "A" ? "D" : "A"; paint(); }
+      }
+    });
+    el.addEventListener("focus", () => { if (!cur || cur[0] !== r || cur[1] !== c) go(r, c); prev = el.value; try { el.select(); } catch (e) {} });
+    el.addEventListener("input", ev => {
+      // the newly typed letter wins, wherever the caret was
+      const typed = (ev.data || "").replace(/[^a-zA-Z]/g, "").slice(-1);
+      const letters = el.value.replace(/[^a-zA-Z]/g, "").toUpperCase();
+      const ch = (typed || (letters.length > 1 ? letters.replace(prev, "").slice(-1) || letters.slice(-1) : letters)).toUpperCase();
+      el.value = ch; prev = ch; clearMarks(); save();
+      if (ch) step(1);
+    });
+    el.addEventListener("keydown", ev => {
+      const mv = { ArrowLeft: [0, -1, "A"], ArrowRight: [0, 1, "A"], ArrowUp: [-1, 0, "D"], ArrowDown: [1, 0, "D"] }[ev.key];
+      if (mv) {
+        ev.preventDefault();
+        let rr = r + mv[0], cc = c + mv[1];
+        while (rr >= 0 && cc >= 0 && rr < N && cc < N && !inputs[key(rr, cc)]) { rr += mv[0]; cc += mv[1]; }
+        if (inputs[key(rr, cc)]) go(rr, cc, at[key(rr, cc)][mv[2]] ? mv[2] : null);
+      } else if (ev.key === "Backspace") {
+        ev.preventDefault();
+        if (el.value) { el.value = ""; } else { step(-1); const p = inputs[key(cur[0], cur[1])]; p.value = ""; }
+        clearMarks(); save();
+      } else if (ev.key === " ") {
+        ev.preventDefault(); const m = at[k]; if (m.A && m.D) { dir = dir === "A" ? "D" : "A"; paint(); }
+      }
+    });
+  }
+  for (const e of entries) e.li.addEventListener("click", () => {
+    const t = e.cells.find(([r, c]) => !inputs[key(r, c)].value) || e.cells[0];
+    go(t[0], t[1], e.dir);
+    if (window.matchMedia("(max-width: 860px)").matches) box.scrollIntoView({ block: "center", behavior: "smooth" });
+  });
+  document.getElementById("cw-check").addEventListener("click", () => {
+    let wrong = 0, empty = 0;
+    for (const k in inputs) {
+      const el = inputs[k], [r, c] = k.split(",").map(Number), ok = el.value === cw.grid[r][c];
+      if (!el.value) empty++; else if (!ok) wrong++;
+      el.parentNode.classList.toggle("bad", !!el.value && !ok);
+    }
+    box.classList.toggle("solved", !wrong && !empty);
+    status.textContent = !wrong && !empty ? "Solved. Nicely done!" : wrong ? wrong + (wrong === 1 ? " letter" : " letters") + " to fix, marked in red." : "All good so far. " + empty + " squares to go.";
+  });
+  document.getElementById("cw-clear").addEventListener("click", () => { for (const k in inputs) inputs[k].value = ""; clearMarks(); save(); });
+  const saved = store.get(KEY) || {};
+  for (const k in saved) if (inputs[k]) inputs[k].value = String(saved[k]).slice(0, 1).toUpperCase();
+  save();
+})();
+
+/* ---------- word hunt ---------- */
+(function () {
+  const ws = DATA.wordsearch, N = ws.size, KEY = "funpages-" + DATA.edition + "-wordhunt";
+  const box = document.getElementById("ws-box"), grid = document.getElementById("ws"), svg = document.getElementById("ws-svg");
+  const count = document.getElementById("ws-count"), list = document.getElementById("wlist");
+  const COLORS = ["#E9AE3A", "#B5402D", "#2A6F97", "#1F5C4A", "#6B4173"];
+  const cells = [...grid.querySelectorAll("button")], found = new Set(store.get(KEY) || []);
+  const cellAt = (r, c) => cells[r * N + c];
+  let anchor = null, dragging = false, moved = false, preview = null;
+  function line(a, b, color, op) {
+    const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    l.setAttribute("x1", a[1] + .5); l.setAttribute("y1", a[0] + .5); l.setAttribute("x2", b[1] + .5); l.setAttribute("y2", b[0] + .5);
+    l.setAttribute("stroke", color); l.setAttribute("stroke-width", ".78"); l.setAttribute("opacity", op);
+    svg.appendChild(l); return l;
+  }
+  function snap(a, b) {       // keep the end point on a straight or diagonal line from the start
+    const dr = b[0] - a[0], dc = b[1] - a[1], len = Math.max(Math.abs(dr), Math.abs(dc));
+    if (!len) return a;
+    const ang = Math.round(Math.atan2(dr, dc) / (Math.PI / 4)), sr = [0, 1, 1, 1, 0, -1, -1, -1][(ang + 8) % 8], sc = [1, 1, 0, -1, -1, -1, 0, 1][(ang + 8) % 8];
+    let r = a[0], c = a[1];
+    for (let i = 0; i < len; i++) { if (r + sr < 0 || r + sr >= N || c + sc < 0 || c + sc >= N) break; r += sr; c += sc; }
+    return [r, c];
+  }
+  function render() {
+    svg.innerHTML = "";
+    ws.words.forEach((w, i) => {
+      const on = found.has(w.word);
+      list.children[i].classList.toggle("found", on);
+      if (on) line(w.cells[0], w.cells[w.cells.length - 1], COLORS[i % COLORS.length], ".45");
+    });
+    count.textContent = found.size === ws.words.length ? "All " + found.size + " found. Well hunted!" : "Found " + found.size + " of " + ws.words.length;
+    store.set(KEY, [...found]);
+  }
+  function tryPick(a, b) {
+    const hit = ws.words.find(w => { const s = w.cells[0], e = w.cells[w.cells.length - 1];
+      return (s[0] === a[0] && s[1] === a[1] && e[0] === b[0] && e[1] === b[1]) || (s[0] === b[0] && s[1] === b[1] && e[0] === a[0] && e[1] === a[1]); });
+    if (hit) { found.add(hit.word); render(); }
+    return !!hit;
+  }
+  function setAnchor(p) { cells.forEach(x => x.classList.remove("anchor")); anchor = p; if (p) cellAt(p[0], p[1]).classList.add("anchor"); }
+  function fromPoint(ev) { const el = document.elementFromPoint(ev.clientX, ev.clientY); return el && el.dataset && el.dataset.r !== undefined && grid.contains(el) ? [+el.dataset.r, +el.dataset.c] : null; }
+  let start = null;
+  box.addEventListener("pointerdown", ev => { const p = fromPoint(ev); if (!p) return; start = p; dragging = true; moved = false; box.setPointerCapture(ev.pointerId); });
+  box.addEventListener("pointermove", ev => {
+    if (!dragging) return; const p = fromPoint(ev); if (!p) return;
+    const e = snap(start, p);
+    if (e[0] !== start[0] || e[1] !== start[1]) moved = true;
+    if (preview) preview.remove();
+    preview = moved ? line(start, e, "#1C2321", ".22") : null; if (preview) preview.dataset.end = e.join(",");
+  });
+  box.addEventListener("pointerup", ev => {
+    if (!dragging) return; dragging = false;
+    if (moved && preview) { const e = preview.dataset.end.split(",").map(Number); preview.remove(); preview = null; setAnchor(null); tryPick(start, e); return; }
+    if (preview) { preview.remove(); preview = null; }
+    tap(start);
+  });
+  box.addEventListener("pointercancel", () => { dragging = false; if (preview) { preview.remove(); preview = null; } });
+  function tap(p) {
+    if (anchor && (anchor[0] !== p[0] || anchor[1] !== p[1])) { tryPick(anchor, p); setAnchor(null); }
+    else setAnchor(anchor ? null : p);
+  }
+  grid.addEventListener("keydown", ev => {
+    const el = ev.target; if (el.dataset.r === undefined) return;
+    const r = +el.dataset.r, c = +el.dataset.c, mv = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[ev.key];
+    if (mv) { ev.preventDefault(); const rr = Math.min(N - 1, Math.max(0, r + mv[0])), cc = Math.min(N - 1, Math.max(0, c + mv[1])); el.tabIndex = -1; const t = cellAt(rr, cc); t.tabIndex = 0; t.focus(); }
+    else if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); tap([r, c]); }
+  });
+  document.getElementById("ws-clear").addEventListener("click", () => { found.clear(); setAnchor(null); render(); });
+  render();
+})();
+
+/* ---------- a link such as ...#word-hunt lands on that feature ---------- */
+function toHash() { const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+window.addEventListener("hashchange", toHash); window.addEventListener("load", toHash);
+
+/* ---------- answer links open the right drawer ---------- */
+document.querySelectorAll("a[data-open]").forEach(a => a.addEventListener("click", () => { const d = document.getElementById(a.dataset.open); if (d) d.open = true; }));
+</script>
+</body>
+</html>
