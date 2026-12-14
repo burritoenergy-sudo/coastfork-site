@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send us your news: Coast Fork Weekly</title>
+<meta name="description" content="Send Coast Fork Weekly your events, good news, photos, scores and specials for Cottage Grove and Creswell, Oregon. Listings and community submissions are always free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&display=swap" rel="stylesheet">
+<style>
+:root { --paper: #F8F1E1; --card: #FFFDF8; --ink: #1C2321; --muted: #5A655F; --fir: #1F5C4A; --bridge: #B5402D; --sun: #E9AE3A; --river: #2A6F97; --plum: #6B4173; --sky: #F7ECD6;
+  --display: "Fraunces", Georgia, serif; --body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #E9E1CD; color: var(--ink); font: 18px/1.55 var(--body); }
+.wrap { max-width: 720px; margin: 0 auto; background: var(--paper); min-height: 100vh; }
+.mast { background: var(--sky); }
+.mast img { display: block; width: 100%; height: auto; }
+.strip { background: var(--ink); color: #FFF8E7; text-align: center; padding: 10px 14px; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.strip span { color: var(--sun); padding: 0 4px; }
+main { padding: 34px 26px 10px; }
+.lede { margin: 0 0 12px; font: 400 clamp(26px, 6vw, 38px)/1.16 var(--display); font-variation-settings: "SOFT" 100; letter-spacing: -.015em; text-wrap: balance; }
+.lede em { font-style: italic; font-weight: 800; color: var(--bridge); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.sub { margin: 0 0 24px; max-width: 34em; color: var(--muted); }
+.btn { display: inline-block; padding: 14px 28px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--fir); color: #fff; font-weight: 700; font-size: 18px; text-decoration: none; box-shadow: 5px 5px 0 var(--sun); }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--sun); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--river); outline-offset: 3px; }
+.fine { margin: 14px 0 0; font-size: 14.5px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin: 40px 0 0; }
+.card { --c: var(--fir); display: block; background: var(--card); border: 2.5px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--c); padding: 20px 22px 22px; color: inherit; text-decoration: none; }
+a.card:hover { transform: translate(-1px, -1px); box-shadow: 7px 7px 0 var(--c); }
+.card h2 { margin: 0 0 6px; font: 800 24px/1.1 var(--display); font-variation-settings: "SOFT" 100; }
+.card p { margin: 0; font-size: 16.5px; line-height: 1.5; }
+.card .go { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--c); text-decoration: underline; }
+.list { margin: 8px 0 0; padding: 0; list-style: none; }
+.list li { padding: 6px 0 6px 22px; position: relative; font-size: 16.5px; line-height: 1.45; }
+.list li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 9px; height: 9px; border-radius: 50%; background: var(--sun); border: 1.5px solid var(--ink); }
+footer { margin: 44px 26px 0; padding: 18px 0 34px; border-top: 2.5px solid var(--ink); font-size: 14px; line-height: 1.6; color: var(--muted); }
+footer a { color: var(--fir); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) { .btn, a.card { transition: transform .12s, box-shadow .12s; } }
+
+.back { display: inline-block; margin: 0 0 18px; font-weight: 700; color: var(--fir); }
+.rules { margin: 40px 0 0; padding: 22px 24px 24px; background: var(--card); border: 2.5px dashed var(--ink); border-radius: 18px; }
+.rules h2 { margin: 0 0 8px; font: 800 24px/1.1 var(--display); font-variation-settings: "SOFT" 100; }
+.rules .list li { padding-top: 7px; padding-bottom: 7px; }
+.card .go { font-size: 17px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mast"><a href="../"><img src="../assets/masthead.jpg" width="640" height="357" alt="Coast Fork Weekly, home"></a></div>
+    <div class="strip">Cottage Grove <span>&middot;</span> Creswell <span>&middot;</span> Oregon</div>
+  </header>
+  <main>
+    <h1 class="lede">Tell us what is happening. <em>It is always free.</em></h1>
+    <p class="sub">Coast Fork Weekly runs on tips from the people who live here. Events, good news, scores, photos and specials go in at no charge, for Cottage Grove and Creswell alike. Pick one below and your email opens with the questions already in it.</p>
+
+    <div class="grid" style="margin-top:28px">
+      <div class="card" style="--c:var(--river)">
+        <h2>An event</h2>
+        <p>Concerts, fundraisers, classes, meetings, sales, Santa. If the public is welcome, we want it.</p>
+        <a class="go" href="mailto:hello@coastforkweekly.com?subject=Event%20for%20Coast%20Fork%20Weekly&amp;body=What%3A%0AWhen%20%28date%20and%20time%29%3A%0AWhere%20%28name%20and%20street%20address%29%3A%0ACost%3A%0AWho%20is%20putting%20it%20on%3A%0ALink%20or%20phone%20number%20for%20details%3A%0A">Send an event &rsaquo;</a>
+      </div>
+      <div class="card" style="--c:var(--bridge)">
+        <h2>Good news</h2>
+        <p>A volunteer, a student, a team, a business milestone, a kind thing somebody did. This is for The Good Stuff.</p>
+        <a class="go" href="mailto:hello@coastforkweekly.com?subject=Good%20news%20for%20Coast%20Fork%20Weekly&amp;body=Who%20or%20what%20deserves%20a%20cheer%3A%0AWhat%20happened%3A%0AWhen%3A%0AHow%20we%20can%20confirm%20it%20%28a%20link%2C%20or%20a%20name%20and%20phone%20number%29%3A%0A">Share good news &rsaquo;</a>
+      </div>
+      <div class="card" style="--c:var(--fir)">
+        <h2>A photo</h2>
+        <p>Your own pictures of local events, places and people. We print the best ones with your name on them.</p>
+        <a class="go" href="mailto:hello@coastforkweekly.com?subject=Photo%20for%20Coast%20Fork%20Weekly&amp;body=%28Attach%20the%20photo%20to%20this%20email.%29%0AWho%20took%20it%3A%0AWhere%20and%20when%3A%0ACredit%20the%20photo%20to%3A%0AAnything%20we%20should%20know%20about%20it%3A%0A">Send a photo &rsaquo;</a>
+      </div>
+      <div class="card" style="--c:var(--sun)">
+        <h2>A score</h2>
+        <p>Coaches, athletic directors and scorekeepers: varsity, JV, middle school and youth leagues are all welcome.</p>
+        <a class="go" style="color:var(--ink)" href="mailto:hello@coastforkweekly.com?subject=Score%20for%20Coast%20Fork%20Weekly&amp;body=Team%20and%20level%3A%0AOpponent%3A%0AFinal%20score%3A%0ADate%3A%0AYour%20role%20%28coach%2C%20athletic%20director%2C%20scorekeeper%2C%20parent%29%3A%0AA%20highlight%20worth%20a%20sentence%20%28optional%29%3A%0A">Report a score &rsaquo;</a>
+      </div>
+      <div class="card" style="--c:var(--plum)">
+        <h2>Services and community meals</h2>
+        <p>Holiday service times, free dinners, food drives, clothing closets and anything else that helps a neighbor.</p>
+        <a class="go" href="mailto:hello@coastforkweekly.com?subject=Service%20times%20or%20community%20meal%20for%20Coast%20Fork%20Weekly&amp;body=Organization%3A%0AWhat%3A%0ADate%20and%20time%3A%0AStreet%20address%3A%0AOpen%20to%20everyone%3F%20Any%20cost%3F%3A%0APhone%20number%20for%20questions%3A%0A">Send the details &rsaquo;</a>
+      </div>
+      <div class="card" style="--c:var(--bridge)">
+        <h2>A special from your kitchen</h2>
+        <p>Restaurants, bakeries, coffee stands and food carts in both towns. One line is plenty.</p>
+        <a class="go" href="mailto:hello@coastforkweekly.com?subject=Kitchen%20special%20for%20Coast%20Fork%20Weekly&amp;body=Business%3A%0ASpecial%3A%0ADays%20and%20hours%3A%0AStreet%20address%3A%0ALink%20to%20your%20menu%3A%0A">Send a special &rsaquo;</a>
+      </div>
+    </div>
+
+    <div class="rules">
+      <h2>How it works</h2>
+      <ul class="list">
+        <li><b>Free means free.</b> Listings and community submissions never cost anything. Advertising is separate and always labelled.</li>
+        <li><b>We check what we print.</b> Include a link or a phone number so we can confirm the details.</li>
+        <li><b>Deadlines.</b> Sunday at noon for Monday&rsquo;s issue. Tuesday at 6 p.m. for Thursday&rsquo;s. Both Pacific time.</li>
+        <li><b>Photos.</b> Send only pictures you took or have permission to share. Sending one means we may print it, with your credit, in the newsletter and on this site. Ask us to take one down and we will.</li>
+        <li><b>Photos of children.</b> Please send them only with a parent or guardian&rsquo;s OK.</li>
+        <li><b>Under 18?</b> Ask a parent, coach or teacher to send it for you.</li>
+        <li><b>Your details stay with us.</b> We use your contact information to confirm a submission and for nothing else.</li>
+      </ul>
+      <p class="fine">Prefer plain email? Write to <a href="mailto:hello@coastforkweekly.com" style="color:var(--bridge);font-weight:700">hello@coastforkweekly.com</a>.</p>
+    </div>
+  </main>
+  <footer>
+    Coast Fork Weekly is an independent publication of Coast Fork Media, for Cottage Grove and Creswell, Oregon. It is compiled from public sources with help from AI tools.<br>
+    &copy; 2026 Coast Fork Media &middot; <a href="https://coastforkweekly.beehiiv.com/subscribe">Subscribe</a>
+  </footer>
+</div>
+</body>
+</html>
