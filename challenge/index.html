@@ -41,11 +41,25 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-style:italic;font-siz
 .how h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:30px;margin:0 0 8px}
 .how li{margin:6px 0}
 @media(max-width:700px){.how{grid-template-columns:1fr}.name{font-size:26px}.amt{font-size:36px}}
+
+.mast{display:block;width:100%;border:4px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--fir);margin:14px 0 4px;height:auto}
+.lights{position:fixed;top:0;left:0;right:0;height:34px;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% -40%,transparent 60%,transparent 61%) ;display:flex;justify-content:space-around;border-top:3px solid #2a2a2a}
+.lights i{width:12px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:6px;animation:glow 1.6s ease-in-out infinite;box-shadow:0 0 10px currentColor}
+.lights i:nth-child(4n+1){background:#B5402D;color:#B5402D}.lights i:nth-child(4n+2){background:#D9A23A;color:#D9A23A;animation-delay:.4s}.lights i:nth-child(4n+3){background:#2F5D3A;color:#4f9a62;animation-delay:.8s}.lights i:nth-child(4n){background:#e9e1cd;color:#fff;animation-delay:1.2s}
+@keyframes glow{50%{opacity:.35;box-shadow:none}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:4}
+.wrap{position:relative;z-index:6;padding-top:44px}
+.holly{font-size:30px;display:block;text-align:center;margin-top:4px}
+.leader span{position:relative}
+.leader span:before{content:"";position:absolute;left:50%;top:-14px;width:16px;height:12px;margin-left:-8px;background:#8a8f88;border:3px solid var(--ink);border-radius:4px 4px 0 0}
+.track:after{content:"❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄";position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;color:rgba(255,255,255,.55);font-size:14px;letter-spacing:2px;pointer-events:none}
+.amt span{color:var(--ink)}
 .foot{text-align:center;font-size:14px;color:#5b5f58;margin-top:40px}
-</style></head><body><div class="wrap">
-<a class="brand" href="/">COAST FORK WEEKLY</a>
+</style></head><body><div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="snow"></canvas><div class="wrap">
+<a class="brand" href="/">COAST FORK WEEKLY · HOLIDAY EDITION</a>
+<a href="/"><img class="mast" src="/assets/masthead.jpg" alt="Coast Fork Weekly: a red covered bridge over the river among firs"></a>
 <h1>The Christmas Giveback Challenge</h1>
-<p class="lede">Cottage Grove vs. Creswell: which town can give back more?</p>
+<span class="holly">🎄 ✨ 🎁</span><p class="lede">Cottage Grove vs. Creswell: which town can give back more?</p>
 <div class="board">
  <div class="team cg"><div class="row"><div class="name">🌲 Cottage Grove</div><div class="amt"><span id="cg-amt">$0</span> <small>of $500</small></div></div>
   <div class="track"><div class="fill" id="cg-fill"></div><div class="tag" id="cg-tag"></div></div>
@@ -61,24 +75,26 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-style:italic;font-siz
 <div class="how"><div><h2>How it works</h2><ul>
 <li>Every new Coast Fork Weekly reader from Dec. 17 to Christmas Eve adds <b>$1</b> for a good cause in their town, up to <b>$500</b> per town.</li>
 <li><b>You help pick the cause.</b> Reply to our welcome email or comment on our Facebook post with the local group you'd love to see get it.</li>
-<li>The winner is the town with the most new readers <b>per 1,000 residents</b>, so the smaller town has every chance.</li>
-<li>Readers who join without picking a town are split 50/50.</li>
-<li>After Christmas we'll share the final count, the causes and the donation receipts.</li></ul></div>
+<li>Most dollars by Christmas Eve wins. Simple as that!</li>
+<li>After Christmas we'll share a photo of the donations and the good they do in each town.</li></ul></div>
 <img src="marion-chip.jpg" alt="Marion the bear and Chip the beaver, the Coast Fork Weekly comic characters, in a rainy Oregon forest"></div>
-<p class="foot">Scores are updated by hand at least once a day from our subscriber list. Population: 2020 U.S. Census.<br>© 2026 Coast Fork Media · <a href="/">coastforkweekly.com</a></p>
+<p class="foot">Scores are updated at least once a day from our subscriber list.<br>© 2026 Coast Fork Media · <a href="/">coastforkweekly.com</a></p>
 </div>
 <script>
+(function(){const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,f=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+const n=matchMedia('(prefers-reduced-motion: reduce)').matches?0:90;for(let i=0;i<n;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.4+Math.random()*1.2,d:Math.random()*6});
+(function t(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.95)';x.strokeStyle='rgba(120,140,160,.55)';for(const p of f){p.y+=p.s;p.x+=Math.sin((p.y+p.d*50)/40)*.5;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill();x.stroke()}requestAnimationFrame(t)})()})();
 function money(n){return '$'+Math.round(n).toLocaleString()}
 function count(el,to,ms){const t0=performance.now();function f(t){const p=Math.min(1,(t-t0)/ms);const e=1-Math.pow(1-p,3);el.textContent=money(to*e);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 fetch('scores.json?'+Date.now()).then(r=>r.json()).then(s=>{
- const half=s.unpicked/2, cg=Math.min(s.cap,s.cottagegrove+half), cr=Math.min(s.cap,s.creswell+half);
- const pcg=1000*(s.cottagegrove+half)/s.pop.cottagegrove, pcr=1000*(s.creswell+half)/s.pop.creswell;
+ const ncg=s.cottagegrove+Math.ceil(s.unpicked/2), ncr=s.creswell+Math.floor(s.unpicked/2), cg=Math.min(s.cap,ncg), cr=Math.min(s.cap,ncr);
  count(document.getElementById('cg-amt'),cg,2200);count(document.getElementById('cr-amt'),cr,2200);
  setTimeout(()=>{document.getElementById('cg-fill').style.width=Math.max(cg?3:0,100*cg/s.cap)+'%';document.getElementById('cr-fill').style.width=Math.max(cr?3:0,100*cr/s.cap)+'%'},150);
- document.getElementById('cg-meta').textContent=(s.cottagegrove+half).toLocaleString()+' new readers · '+pcg.toFixed(2)+' per 1,000 residents';
- document.getElementById('cr-meta').textContent=(s.creswell+half).toLocaleString()+' new readers · '+pcr.toFixed(2)+' per 1,000 residents';
+ const nr=n=>n===1?'1 new reader':n.toLocaleString()+' new readers';
+ document.getElementById('cg-meta').textContent=nr(ncg);
+ document.getElementById('cr-meta').textContent=nr(ncr);
  const L=document.getElementById('leader');
- if(pcg===pcr){L.textContent= pcg? "It's neck and neck!":"The race is on! Be the first to join."} else {L.textContent=(pcg>pcr?'Cottage Grove':'Creswell')+' leads!';L.classList.add('bump')}
+ if(cg===cr){L.textContent= cg? "It's neck and neck!":"The race is on! Be the first to join."} else {L.textContent=(cg>cr?'Cottage Grove':'Creswell')+' leads!';L.classList.add('bump')}
  document.getElementById('upd').textContent='Last updated '+s.updated_label;
 });
 </script></body></html>
