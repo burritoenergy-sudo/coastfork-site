@@ -3,7 +3,8 @@
 <meta name="description" content="Cottage Grove vs. Creswell: $1 to a local cause for every new Coast Fork Weekly reader, up to $500 per town. Live scoreboard.">
 <meta property="og:title" content="The Christmas Giveback Challenge: Cottage Grove vs. Creswell">
 <meta property="og:description" content="$1 for a local cause for every new reader, up to $500 per town. See the live score.">
-<meta property="og:image" content="https://coastforkweekly.com/assets/social/giveback-challenge.png">
+<meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350">
+<meta property="og:image" content="https://coastforkweekly.com/assets/social/giveback-christmas-v8.png">
 <meta property="og:url" content="https://coastforkweekly.com/challenge/">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -85,15 +86,17 @@ function money(n){return '$'+Math.round(n).toLocaleString()}
 function count(el,to,ms){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=money(to*e);if(p<1)requestAnimationFrame(f)})(t0)}
 (function(){const end=new Date('2026-12-25T00:00:00-08:00'),d=Math.ceil((end-new Date())/864e5),el=document.getElementById('days');
  el.textContent=d>1?'🎁 '+d+' days left to join':d===1?'🎁 Last day! Ends tonight at midnight':'🎄 Final score';})();
-fetch('scores.json?'+Date.now()).then(r=>r.json()).then(s=>{
+let first=true;function load(){fetch('scores.json?'+Date.now()).then(r=>r.json()).then(s=>{
  const ncg=s.cottagegrove+Math.ceil(s.unpicked/2), ncr=s.creswell+Math.floor(s.unpicked/2), cg=Math.min(s.cap,ncg), cr=Math.min(s.cap,ncr);
  const $=id=>document.getElementById(id), nr=n=>n===1?'1 new reader':n.toLocaleString()+' new readers';
- count($('cg-amt'),cg,2200);count($('cr-amt'),cr,2200);count($('tot'),cg+cr,2200);
+ if(first){count($('cg-amt'),cg,2200);count($('cr-amt'),cr,2200);count($('tot'),cg+cr,2200)}else{$('cg-amt').textContent=money(cg);$('cr-amt').textContent=money(cr);$('tot').textContent=money(cg+cr)}
+ $('cg').classList.remove('lead');$('cr').classList.remove('lead');
  setTimeout(()=>{$('cg-fill').style.width=(cg?Math.max(4,100*cg/s.cap):0)+'%';$('cr-fill').style.width=(cr?Math.max(4,100*cr/s.cap):0)+'%';$('tot-fill').style.width=(cg+cr?Math.max(2,50*(cg+cr)/s.cap):0)+'%'},150);
  $('cg-meta').textContent=nr(ncg);$('cr-meta').textContent=nr(ncr);
  const L=$('leader'),diff=Math.abs(cg-cr);
  if(cg===cr){L.textContent=cg?"It's neck and neck!":"The race is on! Who'll score first?"}
- else{const w=cg>cr?'cg':'cr',n=cg>cr?'Cottage Grove':'Creswell';setTimeout(()=>$(w).classList.add('lead'),2300);L.textContent=n+' leads by '+money(diff)+'!'}
- $('upd').textContent='Last updated '+s.updated_label;
-});
+ else{const w=cg>cr?'cg':'cr',n=cg>cr?'Cottage Grove':'Creswell';setTimeout(()=>$(w).classList.add('lead'),first?2300:0);L.textContent=n+' leads by '+money(diff)+'!'}
+ $('upd').textContent='Last updated '+s.updated_label;first=false;
+}).catch(()=>{})}
+load();setInterval(load,60000);
 </script></body></html>
