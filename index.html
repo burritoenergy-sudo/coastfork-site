@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://coastforkweekly.com/">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"Coast Fork Weekly","url":"https://coastforkweekly.com/","logo":"https://coastforkweekly.com/assets/logo-800.jpg","description":"A free local email newsletter for Cottage Grove and Creswell, Oregon, published Monday and Thursday mornings.","areaServed":[{"@type":"City","name":"Cottage Grove, Oregon"},{"@type":"City","name":"Creswell, Oregon"}],"publisher":{"@type":"Organization","name":"Coast Fork Media"},"email":"hello@coastforkweekly.com","sameAs":["https://www.facebook.com/profile.php?id=61597786432389"],"correctionsPolicy":"https://coastforkweekly.com/about/#corrections","ethicsPolicy":"https://coastforkweekly.com/about/#standards"}</script>
 <style>
 :root { --paper: #F8F1E1; --card: #FFFDF8; --ink: #1C2321; --muted: #5A655F; --fir: #1F5C4A; --bridge: #B5402D; --sun: #E9AE3A; --river: #2A6F97; --plum: #6B4173; --sky: #F7ECD6;
   --display: "Fraunces", Georgia, serif; --body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif; }
@@ -91,50 +94,42 @@ footer { margin: 50px 0 0; padding: 20px 0 36px; border-top: 2.5px solid var(--i
 footer a { font-weight: 700; }
 @media (prefers-reduced-motion: no-preference) { .btn, a.card, .phone { transition: transform .15s, box-shadow .15s; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.top{display:grid;grid-template-columns:1fr;gap:16px;padding:14px 0 6px;align-items:center}
+.plate{margin:8px 8px 4px}
+.top .kicker{display:none}
+.top .lede{font-size:clamp(25px,6.6vw,44px);margin:6px 0 8px}
+.top .sub{display:none}
+.top .signup{max-width:none;padding:12px 14px 10px;margin:0 0 14px}
+.top .signup h2{font-size:18px}
+.top .signup .embed{min-height:52px;margin:6px 0 2px}
+.top .fine{font-size:13.5px;margin:4px 0 0}
+.top .btn-alt{display:block;text-align:center}
+@media(min-width:900px){.top{grid-template-columns:1.05fr .95fr;gap:44px;padding:30px 0 20px}.plate{margin:8px}.top .kicker{display:inline-block}.top .sub{display:block;margin:0 0 16px;font-size:18px}.top .signup{margin:0 0 18px;padding:16px 18px 14px}.top .btn-alt{display:inline-block}}
+.cfw section{padding-top:38px}
+.peeksec{display:grid;grid-template-columns:1fr;gap:26px;align-items:center;justify-items:center;text-align:center}.peeksec .phone{width:min(230px,56vw)}@media(min-width:800px){.peeksec{grid-template-columns:auto 1fr;justify-items:start;text-align:left;gap:50px}}
 </style>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Coast Fork Weekly"><meta property="og:title" content="Coast Fork Weekly: Cottage Grove and Creswell, Oregon"><meta property="og:description" content="A free local newsletter for Cottage Grove and Creswell, Oregon. Events, high school scores, free things to do and The Fun Pages, twice a week."><meta property="og:url" content="https://coastforkweekly.com/"><meta property="og:image" content="https://coastforkweekly.com/assets/social-1200x630.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/assets/icon-180.png"><link rel="apple-touch-icon" href="/assets/icon-180.png">
 </head>
-<body>
-<section id="gb" style="background:linear-gradient(180deg,#2E5A3C,#1E3B28);color:#F8F1E1;text-align:center;padding:26px 16px 28px;border-bottom:6px solid #D9A23A;font-family:'Atkinson Hyperlegible',Arial,sans-serif">
-<div style="font-weight:700;letter-spacing:.18em;font-size:13px;color:#F3C969">🎄 NOW THROUGH CHRISTMAS EVE 🎄</div>
-<a href="/challenge/" style="text-decoration:none"><div style="font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:900;font-size:clamp(34px,7.5vw,60px);line-height:1.02;color:#FFF8EA;text-shadow:4px 4px 0 #B5402D;margin:8px 0 8px">The Christmas Giveback Challenge</div></a>
-<div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(18px,3.6vw,24px);color:#F3E6C8;max-width:680px;margin:0 auto">Cottage Grove vs. Creswell. Every new reader adds <b style="color:#F3C969">$1</b> for a good cause in their town.</div>
-<div style="display:flex;justify-content:center;align-items:stretch;gap:12px;max-width:640px;margin:18px auto 0">
-<a href="/cottagegrove/" style="flex:1;background:#2F6B40;border:4px solid #F8F1E1;border-radius:18px;padding:12px 8px;color:#fff;text-decoration:none;box-shadow:6px 6px 0 #0E1F14"><div style="font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(18px,4.4vw,26px);line-height:1.1">Cottage Grove</div><div id="gb-cg" style="font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(40px,10vw,64px);line-height:1.05">$0</div><div style="display:inline-block;background:#F8F1E1;color:#1C2321;border-radius:10px;padding:7px 12px;font-weight:700;font-size:15px;margin-top:4px">Join Team Cottage Grove</div></a>
-<div style="align-self:center;flex:none;width:44px;height:44px;border-radius:50%;background:#D9A23A;border:3px solid #F8F1E1;color:#1C2321;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 -22px;z-index:1;position:relative">vs</div>
-<a href="/creswell/" style="flex:1;background:#B5402D;border:4px solid #F8F1E1;border-radius:18px;padding:12px 8px;color:#fff;text-decoration:none;box-shadow:6px 6px 0 #0E1F14"><div style="font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(18px,4.4vw,26px);line-height:1.1">Creswell</div><div id="gb-cr" style="font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(40px,10vw,64px);line-height:1.05">$0</div><div style="display:inline-block;background:#F8F1E1;color:#1C2321;border-radius:10px;padding:7px 12px;font-weight:700;font-size:15px;margin-top:4px">Join Team Creswell</div></a>
-</div>
-<a href="/challenge/" style="display:inline-block;margin-top:18px;background:#D9A23A;color:#1C2321;font-weight:700;text-decoration:none;border-radius:99px;padding:10px 22px;border:3px solid #F8F1E1;font-size:17px">See the live scoreboard ›</a>
-<script>fetch('/challenge/scores.json?'+Date.now()).then(r=>r.json()).then(s=>{const a=Math.min(s.cap,s.cottagegrove+Math.ceil(s.unpicked/2)),b=Math.min(s.cap,s.creswell+Math.floor(s.unpicked/2));document.getElementById('gb-cg').textContent='$'+a;document.getElementById('gb-cr').textContent='$'+b}).catch(()=>{})</script>
-</section>
-<header>
-  <div class="mast"><img src="assets/masthead.jpg" width="1280" height="714" alt="Coast Fork Weekly: a red covered bridge over the river, with fir trees and misty hills"></div>
-  <div class="strip">Cottage Grove <span>&middot;</span> Creswell <span>&middot;</span> Oregon</div>
-</header>
+<body class="cfw">
 
 <main class="inner">
-  <div class="hero">
-    <div>
-      <p class="kicker">Free every Monday and Thursday</p>
-      <h1 class="lede">Everything worth doing in two river towns, <em>twice a week, free.</em></h1>
-      <p class="sub">A friendly email for Cottage Grove and Creswell. Each issue rounds up the week's events, Lions and Bulldogs scores, free things to do and a page of puzzles, with a link to the source of every listing.</p>
-      <div class="peek"><a class="btn-alt" href="issues/2026-12-17/">Read Issue No. 1 &rsaquo;</a><span>See exactly what you'll get before you sign up.</span></div>
-      <div class="signup" id="subscribe">
-        <h2>Get it in your inbox</h2>
-        <div class="embed">
-          <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="4d75c8db-19b1-48bd-9b3e-ad88150f893a"></script>
-          <noscript><a class="btn" href="https://coastforkweekly.beehiiv.com/subscribe">Subscribe free &rsaquo;</a></noscript>
-        </div>
-        <p class="fine">Monday and Thursday mornings. Free, no spam, unsubscribe with one click. Form not showing? <a href="https://coastforkweekly.beehiiv.com/subscribe">Sign up here</a>.</p>
-      </div>
+<div class="top">
+  <div class="plate emboss"><img src="assets/masthead.jpg" width="1280" height="714" alt="Coast Fork Weekly: a red covered bridge over the river, with fir trees and misty hills"></div>
+  <div class="pitch">
+    <p class="kicker">Cottage Grove &middot; Creswell &middot; Free</p>
+    <h1 class="lede">Everything worth doing in two river towns, <em>twice a week, free.</em></h1>
+    <p class="sub">Events, Lions and Bulldogs scores, free things to do and a page of puzzles, in one friendly email every Monday and Thursday morning.</p>
+    <div class="signup" id="subscribe">
+      <h2>Get it in your inbox</h2>
+      <div class="embed"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="4d75c8db-19b1-48bd-9b3e-ad88150f893a"></script>
+      <noscript><a class="btn" href="https://coastforkweekly.beehiiv.com/subscribe">Subscribe free &rsaquo;</a></noscript></div>
+      <p class="fine">Free, no spam, unsubscribe with one click. Form not showing? <a href="https://coastforkweekly.beehiiv.com/subscribe">Sign up here</a>.</p>
     </div>
-    <a class="preview" href="issues/2026-12-17/">
-      <div class="phone"><img src="assets/issue-preview.jpg" width="585" height="1170" alt="The top of issue No. 1 on a phone: the masthead, a good-morning note and the weekend weather"></div>
-      <span class="cap">Tap to read Issue No. 1 &rsaquo;</span>
-    </a>
+    <a class="btn-alt" href="/latest/">Read the latest issue &rsaquo;</a>
   </div>
-
-  <section>
+</div>
+<section>
     <h2 class="sec-h">What's in every issue</h2>
     <p class="sec-sub">Short, useful and built for a quick read over coffee. Both towns, every time.</p>
     <div class="grid">
@@ -145,7 +140,8 @@ footer a { font-weight: 700; }
     </div>
   </section>
 
-  <section>
+  <section class="peeksec"><a class="preview" href="/latest/"><div class="phone"><img loading="lazy" src="assets/issue-preview.jpg" width="585" height="1170" alt="The top of issue No. 1 on a phone: the masthead, a good-morning note and the weekend weather"></div></a><div><h2 class="sec-h">See it before you sign up</h2><p class="sec-sub">Issue No. 1 is online in full: the weekend's events for both towns, scores, free things to do and The Fun Pages.</p><a class="btn-alt" href="/latest/">Read the latest issue &rsaquo;</a></div></section>
+<section>
     <a class="card fun" href="fun/001/">
       <div class="art"><img src="issues/2026-12-17/assets/comic-panel-1.jpg" alt="Marion the bear and Chip the beaver, panel one"><img src="issues/2026-12-17/assets/comic-panel-2.jpg" alt="Panel two"><img src="issues/2026-12-17/assets/comic-panel-3.jpg" alt="Panel three"></div>
       <div class="txt">
@@ -197,8 +193,9 @@ footer a { font-weight: 700; }
 
   <footer>
     Coast Fork Weekly is an independent publication of Coast Fork Media, for Cottage Grove and Creswell, Oregon. Put together with care from public sources, with a little help from AI.<br>
-    &copy; 2026 Coast Fork Media &middot; <a href="https://coastforkweekly.beehiiv.com/subscribe">Subscribe</a> &middot; <a href="https://www.facebook.com/profile.php?id=61597786432389">Facebook</a> &middot; <a href="archive/">Archive</a> &middot; <a href="share/">Send us your news</a> &middot; <a href="mailto:hello@coastforkweekly.com">hello@coastforkweekly.com</a>
+    &copy; 2026 Coast Fork Media &middot; <a href="https://coastforkweekly.beehiiv.com/subscribe">Subscribe</a> &middot; <a href="https://www.facebook.com/profile.php?id=61597786432389">Facebook</a> &middot; <a href="/events/">Events</a> &middot; <a href="archive/">Archive</a> &middot; <a href="/about/">About</a> &middot; <a href="/advertise/">Advertise</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="share/">Send us your news</a> &middot; <a href="mailto:hello@coastforkweekly.com">hello@coastforkweekly.com</a>
   </footer>
 </main>
+<script src="/assets/site.js"></script>
 </body>
 </html>
