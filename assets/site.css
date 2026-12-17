@@ -1,14 +1,14 @@
 /* Coast Fork Weekly shared look: paper, navigation, page furniture. */
 :root{--paper:#F8F1E1;--card:#FFFDF8;--ink:#1C2321;--muted:#5A655F;--fir:#1F5C4A;--bridge:#B5402D;--sun:#E9AE3A;--river:#2A6F97;--plum:#6B4173;--sky:#F7ECD6;
 --display:"Fraunces",Georgia,serif;--body:"Atkinson Hyperlegible","Helvetica Neue",Arial,sans-serif;
---fibers:url(/assets/paper-fibers.webp)}
+--fibers:url(/assets/paper.webp)}
 /* Cotton paper: fibers over a soft directional light from the top left */
-body.cfw{background-color:#E6DDC6;background-image:var(--fibers),radial-gradient(120% 90% at 12% 0%,#F1E9D6 0%,#E6DDC6 55%,#DDD3BA 100%);background-size:300px 300px,auto;background-attachment:scroll,fixed}
-.sheet{background-color:var(--paper);background-image:var(--fibers),linear-gradient(135deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%,rgba(120,96,52,.05) 100%);background-size:300px 300px,auto;
+body.cfw{background-color:#E6DDC6;background-image:var(--fibers),radial-gradient(120% 90% at 12% 0%,#F1E9D6 0%,#E6DDC6 55%,#DDD3BA 100%);background-size:800px 800px,auto;background-blend-mode:multiply,normal;background-attachment:scroll,fixed}
+.sheet{background-color:var(--paper);background-image:var(--fibers),linear-gradient(135deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%,rgba(120,96,52,.05) 100%);background-size:800px 800px,auto;background-blend-mode:multiply,normal;
  /* paper thickness: a lit top edge, stacked sheets below, then a soft contact shadow */
  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(120,96,52,.18),0 1px 0 #EFE6D0,0 2px 0 #D9CFB6,0 3px 0 #EFE6D0,0 4px 0 #D3C8AD,0 10px 14px -6px rgba(60,44,18,.28),0 28px 48px -18px rgba(60,44,18,.3)}
 /* Letterpress: ink pressed into the sheet, lit from above */
-.press,.cfw h1,.cfw h2,.cfw h3{text-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(28,35,33,.12)}
+.press,.cfw h1,.cfw h2,.cfw h3{text-shadow:0 1px 0 rgba(255,255,255,.45),0 -.5px 0 rgba(28,35,33,.11)}
 /* Embossed masthead plate */
 .emboss{border-radius:14px;overflow:hidden;border:1px solid rgba(120,96,52,.35);
  box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -2px 4px rgba(90,70,35,.25),0 1px 0 rgba(255,255,255,.9),0 -1px 0 rgba(90,70,35,.22),0 0 0 7px var(--paper),0 0 0 8px rgba(120,96,52,.28),0 9px 2px -6px rgba(255,255,255,.8),0 14px 22px -10px rgba(60,44,18,.35)}
