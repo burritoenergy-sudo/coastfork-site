@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Christmas Giveback Challenge · Coast Fork Weekly</title>
+<meta name="description" content="Cottage Grove vs. Creswell: $1 to a local cause for every new Coast Fork Weekly reader, up to $500 per town. Live scoreboard.">
+<meta property="og:title" content="The Christmas Giveback Challenge: Cottage Grove vs. Creswell">
+<meta property="og:description" content="$1 for a local cause for every new reader, up to $500 per town. See the live score.">
+<meta property="og:image" content="https://coastforkweekly.com/assets/social/giveback-challenge.png">
+<meta property="og:url" content="https://coastforkweekly.com/challenge/">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F8F1E1;--ink:#1C2321;--red:#B5402D;--fir:#2F5D3A;--gold:#D9A23A}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Atkinson Hyperlegible',Arial,sans-serif;font-size:18px;line-height:1.5}
+a{color:var(--red)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+.brand{text-align:center;font-weight:700;letter-spacing:.2em;color:var(--red);font-size:14px;text-decoration:none;display:block}
+h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-style:italic;font-size:clamp(40px,8vw,72px);line-height:1;text-align:center;margin:12px 0 6px}
+.lede{text-align:center;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;margin:0 0 26px}
+.board{border:4px solid var(--ink);border-radius:24px;background:#fff8ea;padding:26px 24px 20px;box-shadow:10px 10px 0 var(--gold)}
+.team{margin:0 0 26px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.name{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:32px}
+.amt{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:44px}
+.amt small{font-size:18px;font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;color:#5b5f58}
+.track{position:relative;height:46px;border:4px solid var(--ink);border-radius:99px;background:var(--cream);overflow:hidden;margin-top:6px}
+.fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;transition:width 2.2s cubic-bezier(.2,.8,.2,1)}
+.cg .fill{background:repeating-linear-gradient(45deg,var(--fir),var(--fir) 14px,#3b7149 14px,#3b7149 28px)}
+.cr .fill{background:repeating-linear-gradient(45deg,var(--red),var(--red) 14px,#c75a46 14px,#c75a46 28px)}
+.fill{animation:slide 1.2s linear infinite;background-size:40px 40px}
+@keyframes slide{from{background-position:0 0}to{background-position:40px 0}}
+.tag{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-weight:700;font-size:14px;color:#5b5f58}
+.meta{font-size:16px;color:#4a4f48;margin-top:6px}
+.leader{text-align:center;margin:4px 0 0;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:26px}
+.leader span{display:inline-block;background:var(--gold);border:3px solid var(--ink);border-radius:99px;padding:4px 18px}
+.bump{animation:bump .6s ease 2.3s 2}@keyframes bump{50%{transform:scale(1.08)}}
+.upd{text-align:center;font-size:14px;color:#5b5f58;margin-top:14px}
+.join{display:flex;gap:16px;margin:30px 0 10px;flex-wrap:wrap}
+.join a{flex:1;min-width:240px;text-align:center;text-decoration:none;color:#fff;font-weight:700;font-size:21px;padding:18px;border:4px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink)}
+.join .bcg{background:var(--fir)}.join .bcr{background:var(--red)}
+.join a:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ink)}
+.how{display:grid;grid-template-columns:1fr 300px;gap:26px;align-items:center;margin-top:34px}
+.how img{width:100%;border:4px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--gold)}
+.how h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:30px;margin:0 0 8px}
+.how li{margin:6px 0}
+@media(max-width:700px){.how{grid-template-columns:1fr}.name{font-size:26px}.amt{font-size:36px}}
+.foot{text-align:center;font-size:14px;color:#5b5f58;margin-top:40px}
+</style></head><body><div class="wrap">
+<a class="brand" href="/">COAST FORK WEEKLY</a>
+<h1>The Christmas Giveback Challenge</h1>
+<p class="lede">Cottage Grove vs. Creswell: which town can give back more?</p>
+<div class="board">
+ <div class="team cg"><div class="row"><div class="name">🌲 Cottage Grove</div><div class="amt"><span id="cg-amt">$0</span> <small>of $500</small></div></div>
+  <div class="track"><div class="fill" id="cg-fill"></div><div class="tag" id="cg-tag"></div></div>
+  <div class="meta" id="cg-meta">0 new readers</div></div>
+ <div class="team cr"><div class="row"><div class="name">❤️ Creswell</div><div class="amt"><span id="cr-amt">$0</span> <small>of $500</small></div></div>
+  <div class="track"><div class="fill" id="cr-fill"></div><div class="tag" id="cr-tag"></div></div>
+  <div class="meta" id="cr-meta">0 new readers</div></div>
+ <p class="leader"><span id="leader">The race is on!</span></p>
+ <p class="upd" id="upd"></p>
+</div>
+<div class="join"><a class="bcg" href="/cottagegrove/">Join Team Cottage Grove ›</a><a class="bcr" href="/creswell/">Join Team Creswell ›</a></div>
+<p style="text-align:center;margin:0">Free, nothing to buy, unsubscribe anytime.</p>
+<div class="how"><div><h2>How it works</h2><ul>
+<li>Every new Coast Fork Weekly reader from Dec. 17 to Christmas Eve adds <b>$1</b> for a good cause in their town, up to <b>$500</b> per town.</li>
+<li><b>You help pick the cause.</b> Reply to our welcome email or comment on our Facebook post with the local group you'd love to see get it.</li>
+<li>The winner is the town with the most new readers <b>per 1,000 residents</b>, so the smaller town has every chance.</li>
+<li>Readers who join without picking a town are split 50/50.</li>
+<li>After Christmas we'll share the final count, the causes and the donation receipts.</li></ul></div>
+<img src="marion-chip.jpg" alt="Marion the bear and Chip the beaver, the Coast Fork Weekly comic characters, in a rainy Oregon forest"></div>
+<p class="foot">Scores are updated by hand at least once a day from our subscriber list. Population: 2020 U.S. Census.<br>© 2026 Coast Fork Media · <a href="/">coastforkweekly.com</a></p>
+</div>
+<script>
+function money(n){return '$'+Math.round(n).toLocaleString()}
+function count(el,to,ms){const t0=performance.now();function f(t){const p=Math.min(1,(t-t0)/ms);const e=1-Math.pow(1-p,3);el.textContent=money(to*e);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+fetch('scores.json?'+Date.now()).then(r=>r.json()).then(s=>{
+ const half=s.unpicked/2, cg=Math.min(s.cap,s.cottagegrove+half), cr=Math.min(s.cap,s.creswell+half);
+ const pcg=1000*(s.cottagegrove+half)/s.pop.cottagegrove, pcr=1000*(s.creswell+half)/s.pop.creswell;
+ count(document.getElementById('cg-amt'),cg,2200);count(document.getElementById('cr-amt'),cr,2200);
+ setTimeout(()=>{document.getElementById('cg-fill').style.width=Math.max(cg?3:0,100*cg/s.cap)+'%';document.getElementById('cr-fill').style.width=Math.max(cr?3:0,100*cr/s.cap)+'%'},150);
+ document.getElementById('cg-meta').textContent=(s.cottagegrove+half).toLocaleString()+' new readers · '+pcg.toFixed(2)+' per 1,000 residents';
+ document.getElementById('cr-meta').textContent=(s.creswell+half).toLocaleString()+' new readers · '+pcr.toFixed(2)+' per 1,000 residents';
+ const L=document.getElementById('leader');
+ if(pcg===pcr){L.textContent= pcg? "It's neck and neck!":"The race is on! Be the first to join."} else {L.textContent=(pcg>pcr?'Cottage Grove':'Creswell')+' leads!';L.classList.add('bump')}
+ document.getElementById('upd').textContent='Last updated '+s.updated_label;
+});
+</script></body></html>
