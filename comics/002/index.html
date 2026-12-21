@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meanwhile, in Oregon… No. 2: The Christmas tree</title>
+<meta name="description" content="Marion the bear and Chip the beaver, the comic strip of Coast Fork Weekly. No. 2: the Christmas tree.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&display=swap" rel="stylesheet">
+<style>
+:root { --paper: #F8F1E1; --card: #FFFDF8; --ink: #1C2321; --muted: #5A655F; --fir: #1F5C4A; --bridge: #B5402D; --sun: #E9AE3A; --river: #2A6F97; --plum: #6B4173; --sky: #F7ECD6;
+  --display: "Fraunces", Georgia, serif; --body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #E9E1CD; color: var(--ink); font: 18px/1.55 var(--body); }
+.wrap { max-width: 720px; margin: 0 auto; background: var(--paper); min-height: 100vh; }
+.mast { background: var(--sky); }
+.mast img { display: block; width: 100%; height: auto; }
+.strip { background: var(--ink); color: #FFF8E7; text-align: center; padding: 10px 14px; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.strip span { color: var(--sun); padding: 0 4px; }
+main { padding: 34px 26px 10px; }
+.lede { margin: 0 0 12px; font: 400 clamp(26px, 6vw, 38px)/1.16 var(--display); font-variation-settings: "SOFT" 100; letter-spacing: -.015em; text-wrap: balance; }
+.lede em { font-style: italic; font-weight: 800; color: var(--bridge); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.sub { margin: 0 0 24px; max-width: 34em; color: var(--muted); }
+.btn { display: inline-block; padding: 14px 28px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--fir); color: #fff; font-weight: 700; font-size: 18px; text-decoration: none; box-shadow: 5px 5px 0 var(--sun); }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--sun); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--river); outline-offset: 3px; }
+.fine { margin: 14px 0 0; font-size: 14.5px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin: 40px 0 0; }
+.card { --c: var(--fir); display: block; background: var(--card); border: 2.5px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--c); padding: 20px 22px 22px; color: inherit; text-decoration: none; }
+a.card:hover { transform: translate(-1px, -1px); box-shadow: 7px 7px 0 var(--c); }
+.card h2 { margin: 0 0 6px; font: 800 24px/1.1 var(--display); font-variation-settings: "SOFT" 100; }
+.card p { margin: 0; font-size: 16.5px; line-height: 1.5; }
+.card .go { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--c); text-decoration: underline; }
+.list { margin: 8px 0 0; padding: 0; list-style: none; }
+.list li { padding: 6px 0 6px 22px; position: relative; font-size: 16.5px; line-height: 1.45; }
+.list li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 9px; height: 9px; border-radius: 50%; background: var(--sun); border: 1.5px solid var(--ink); }
+footer { margin: 44px 26px 0; padding: 18px 0 34px; border-top: 2.5px solid var(--ink); font-size: 14px; line-height: 1.6; color: var(--muted); }
+footer a { color: var(--fir); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) { .btn, a.card { transition: transform .12s, box-shadow .12s; } }
+
+.back { display: inline-block; margin: 0 0 18px; font-weight: 700; color: var(--fir); }
+.rules { margin: 40px 0 0; padding: 22px 24px 24px; background: var(--card); border: 2.5px dashed var(--ink); border-radius: 18px; }
+.rules h2 { margin: 0 0 8px; font: 800 24px/1.1 var(--display); font-variation-settings: "SOFT" 100; }
+.rules .list li { padding-top: 7px; padding-bottom: 7px; }
+.card .go { font-size: 17px; }
+
+.shelf { margin: 38px 0 0; }
+.shelf > h2 { margin: 0 0 4px; font: 800 28px/1.1 var(--display); font-variation-settings: "SOFT" 100; }
+.shelf > p.k { margin: 0 0 16px; color: var(--muted); font-size: 16.5px; }
+.item { --c: var(--fir); display: block; background: var(--card); border: 2.5px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--c); padding: 18px 20px 20px; margin: 0 0 22px; }
+.item .no { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bridge); }
+.item h3 { margin: 0 0 6px; font: 800 23px/1.15 var(--display); font-variation-settings: "SOFT" 100; }
+.item p { margin: 0; font-size: 16.5px; line-height: 1.5; }
+.item .links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.item .links a { font-weight: 700; color: var(--river); }
+.item.pic { display: grid; grid-template-columns: 132px 1fr; gap: 18px; align-items: start; }
+.item.pic img { width: 132px; height: 132px; object-fit: cover; object-position: 50% 80%; border: 2.5px solid var(--ink); border-radius: 14px; display: block; }
+@media (max-width: 460px) { .item.pic { grid-template-columns: 96px 1fr; gap: 14px; } .item.pic img { width: 96px; height: 96px; } }
+.strip3 { margin: 22px 0 0; display: grid; gap: 14px; }
+.strip3 img { display: block; width: 100%; height: auto; border: 2.5px solid var(--ink); border-radius: 14px; background: var(--card); }
+.title { display: inline-block; margin: 4px 0 4px; padding: 7px 16px 9px; background: var(--sun); border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-1.2deg);
+  font: italic 900 clamp(26px, 6.5vw, 36px)/1 var(--display); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.nav2 { margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 700; }
+.nav2 a { color: var(--fir); } .nav2 span { color: var(--muted); font-weight: 400; }
+</style>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Coast Fork Weekly"><meta property="og:title" content="Meanwhile, in Oregon… No. 2: The Christmas tree"><meta property="og:description" content="Marion the bear and Chip the beaver, the comic strip of Coast Fork Weekly. No. 2: the Christmas tree."><meta property="og:url" content="https://coastforkweekly.com/comics/002/"><meta property="og:image" content="https://coastforkweekly.com/assets/social-fun-1200x630.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/assets/icon-180.png"><link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://coastforkweekly.com/comics/002/">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mast"><a href="../../"><img src="../../assets/masthead.jpg" width="640" height="357" alt="Coast Fork Weekly, home"></a></div>
+    <div class="strip">Cottage Grove <span>&middot;</span> Creswell <span>&middot;</span> Oregon</div>
+  </header>
+  <main>
+    <a class="back" href="../../archive/#comics">&lsaquo; All strips</a><br>
+    <h1 class="title">Meanwhile, in Oregon…</h1>
+    <p class="sub" style="margin:10px 0 0">with Marion &amp; Chip &middot; No. 2 &middot; December 21, 2026 &middot; <strong>The Christmas tree</strong></p>
+    <div class="strip3">
+      <img src="panel-1.jpg" width="568" height="569" alt="A snowy morning. Chip the beaver, in his yellow rain hat, throws his arms wide and beams up at Marion the bear at the mouth of his cave.">
+      <img src="panel-2.jpg" width="568" height="569" alt="Marion clasps his paws, eyes sparkling, a box of ornaments and a string of lights ready beside the cave. Chip has his back turned.">
+      <img src="panel-3.jpg" width="568" height="569" alt="Chip, sawdust all over his face, holds up one bare twig with a single red ornament. A trail of wood chips leads back into the forest. Marion stares, unimpressed.">
+    </div>
+    <p class="fine" style="font-size:16px">Marion is a black bear who would rather be asleep. Chip is a beaver who has never once been asleep. They live just up the Row River from you.</p>
+    <p class="fine">Marion and Chip are original characters drawn for Coast Fork Weekly with the help of AI illustration tools.</p>
+    <div class="nav2"><a href="../001/">&lsaquo; No. 1</a><a href="../../archive/#comics">All strips</a><a href="../../fun/002/">This week's puzzles &rsaquo;</a></div>
+    <div class="rules">
+      <h2>A new strip every edition</h2>
+      <p style="margin:0 0 14px;font-size:16.5px">Marion and Chip turn up in The Fun Pages every Monday and Thursday.</p>
+      <a class="btn" href="https://coastforkweekly.beehiiv.com/subscribe">Subscribe free &rsaquo;</a>
+    </div>
+  </main>
+  <footer>
+    Coast Fork Weekly is an independent publication of Coast Fork Media, for Cottage Grove and Creswell, Oregon. Put together with care from public sources, with a little help from AI.<br>
+    &copy; 2026 Coast Fork Media &middot; <a href="https://coastforkweekly.beehiiv.com/subscribe">Subscribe</a> &middot; <a href="https://www.facebook.com/profile.php?id=61597786432389">Facebook</a> &middot; <a href="../../archive/">Archive</a> &middot; <a href="../../share/">Send us your news</a>
+  </footer>
+</div>
+<script src="/assets/site.js"></script>
+</body>
+</html>
