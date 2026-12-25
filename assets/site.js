@@ -1,7 +1,7 @@
 /* Coast Fork Weekly: shared navigation, campaign bar and back-to-top.
    CAMPAIGN: to end or replace the campaign, set on:false (or change the text). Nothing else needs editing. */
 (function(){
-var CAMPAIGN={on:true,ends:'2026-12-25T00:00:00-08:00',href:'/challenge/',
+var CAMPAIGN={on:false,ends:'2026-12-25T00:00:00-08:00',href:'/challenge/',
   html:'🎄 <b>You subscribe free. We donate $1</b><span class="lg"> to a good cause in your town</span>. <span id="cfw-camp-score"></span> <u>How it works ›</u>'};
 var LINKS=[['Latest issue','/latest/'],['Events','/events/'],['Fun Pages','/fun/001/'],['Archive','/archive/'],['Send news','/share/'],['About','/about/'],['Advertise','/advertise/']];
 var b=document.body;b.classList.add('cfw');
