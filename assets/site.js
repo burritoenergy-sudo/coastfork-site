@@ -3,7 +3,7 @@
 (function(){
 var CAMPAIGN={on:false,ends:'2026-12-25T00:00:00-08:00',href:'/challenge/',
   html:'🎄 <b>You subscribe free. We donate $1</b><span class="lg"> to a good cause in your town</span>. <span id="cfw-camp-score"></span> <u>How it works ›</u>'};
-var LINKS=[['Latest issue','/latest/'],['Events','/events/'],['Fun Pages','/fun/004/'],['Archive','/archive/'],['Send news','/share/'],['About','/about/'],['Advertise','/advertise/']];
+var LINKS=[['Latest issue','/latest/'],['Events','/events/'],['Fun Pages','/fun/005/'],['Archive','/archive/'],['Send news','/share/'],['About','/about/'],['Advertise','/advertise/']];
 var b=document.body;b.classList.add('cfw');
 var top=document.createDocumentFragment();
 if(CAMPAIGN.on&&Date.now()<Date.parse(CAMPAIGN.ends)&&!/^\/(challenge|cottagegrove|creswell)\//.test(location.pathname)){
